@@ -63,7 +63,7 @@ We work Monday to Friday, 8 to 5. Call (941) 303-8839 or send a request through 
 - Panel replacement and upgrades
 - Service upgrades and meter can replacement
 - Generator hookups with an interlock or inlet box
-- Standby generator wiring for single-family homes
+- Generator sizing and load planning
 - Level 2 EV charger installation
 - Condo unit lighting, pendants and lit mirrors
 - Under-cabinet and accent lighting

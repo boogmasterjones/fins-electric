@@ -62,7 +62,7 @@ We work Monday to Friday, 8 to 5. Call (941) 303-8839 or [send us your project](
 - 100 to 200 amp service upgrades
 - Meter can replacement
 - Generator hookups with an interlock or inlet box
-- Standby generator wiring
+- Generator sizing and load planning
 - Level 2 EV charger installation
 - Whole-house and partial rewiring
 - Remodel wiring for kitchens and baths
