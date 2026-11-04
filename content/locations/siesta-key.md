@@ -63,7 +63,7 @@ We work Monday to Friday, 8 to 5. Call (941) 303-8839 or [send us the details](/
 - Panel replacement and upgrades
 - Service upgrades and meter can replacement after corrosion
 - Generator hookups with an interlock or inlet box
-- Generator sizing and load planning
+- Standby generator installation (electrical side)
 - Level 2 EV charger installation
 - Corrosion-resistant outdoor fixtures and outlets
 - Flood, motion, landscape and dock lighting

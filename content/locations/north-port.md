@@ -64,7 +64,7 @@ We're available Monday to Friday, 8 to 5. Call (941) 303-8839 or send us the det
 - 100 to 200 amp service upgrades
 - Meter can replacement
 - Generator hookups with an interlock or inlet box
-- Generator load planning, including well-pump circuits
+- Standby generator installation (electrical side), including well-pump circuits
 - Level 2 EV charger circuits
 - Circuits for workshops, detached garages and pool equipment
 - Flood, motion and landscape lighting

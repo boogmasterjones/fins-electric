@@ -64,7 +64,7 @@ Call us at (941) 303-8839 or send a request through our [quote form](/#quote), a
 - 100 to 200 amp service upgrades
 - Meter can and service mast replacement after corrosion or damage
 - Generator hookups with an interlock or inlet box
-- Generator sizing and load planning
+- Standby generator installation (electrical side)
 - Level 2 EV charger installation
 - Dock lighting and boat-area outdoor lighting
 - Flood, motion, porch and landscape lighting

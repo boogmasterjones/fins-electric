@@ -1,11 +1,11 @@
 ---
 title: "Generator Installation & Hookups in Venice, FL"
-description: "Generator hookups and installation in Venice, FL: a safe interlock or inlet for your portable, and straight advice on standby units. Family-owned and local."
+description: "Standby generator installation and portable generator hookups in Venice, FL: transfer switch, interlock or inlet box. Family-owned and local."
 name: "Generator Installation & Hookups"
 navLabel: "Generators"
 heading: "Home Generator Installation and Hookups in Venice, FL"
 kicker: "Focus service · Generators"
-summary: "A safe hookup for the portable generator you own, through an interlock or inlet box, and straight advice on standby units, planned around what you need running."
+summary: "Standby generators installed with an automatic transfer switch, or a safe hookup for your portable through an interlock or inlet box, planned around what you need running."
 order: 3
 diagram: "generator"
 heroMode: "diagram"
@@ -13,7 +13,7 @@ photosWanted: "Generator jobs: standby unit on its pad, transfer switch or inter
 updatedAt: 2026-11-03
 highlights:
   - title: "Standby or portable hookup"
-    text: "A standby unit starts on its own. A portable hookup uses the generator you already own. We explain both so you can choose."
+    text: "A standby unit starts on its own. A portable hookup uses the generator you already own. We install both and explain the difference so you can choose."
   - title: "Sized to what matters"
     text: "We start with what you want running in an outage, like the fridge, the AC, a well pump or medical equipment."
   - title: "Plan before the season"
@@ -90,13 +90,14 @@ We're a small, family-owned business in Venice, and we live with the same storms
 
 ## Generator installation in Venice, FL and nearby
 
-We help homeowners across [Venice](/locations/venice), [North Port](/locations/north-port) and [Port Charlotte](/locations/port-charlotte) plan and connect home generators, starting with a simple inlet box and interlock for a portable unit, and with plain advice on standby (whole house) generators and automatic transfer switches. Every home starts with the same question: what do you need to keep running when the power goes out?
+We help homeowners across [Venice](/locations/venice), [North Port](/locations/north-port) and [Port Charlotte](/locations/port-charlotte) plan and connect home generators, from a simple inlet box and interlock for a portable unit to the electrical side of a standby (whole house) generator with an automatic transfer switch. Every home starts with the same question: what do you need to keep running when the power goes out?
 
 Generators connect through your panel, so we look at the panel and service at the same time. If your home is also adding an [EV charger](/services/ev-charger-installation), we plan both loads together so the panel isn't overloaded later.
 
 ### Generator services people ask us about
 
-- Whole house and standby generator questions: sizing, fuel and the transfer switch
+- Whole house generator installation (electrical side)
+- Standby generator with an automatic transfer switch
 - Generator hookup for a portable generator
 - Generator interlock kit installation
 - Generator inlet box installation

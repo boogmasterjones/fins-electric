@@ -60,7 +60,7 @@ We work Monday to Friday, 8 to 5. Call (941) 303-8839 or send a request through 
 - Panel capacity checks and panel upgrades
 - 200 amp service upgrades where needed
 - Generator hookups with an interlock or inlet box
-- Generator sizing and load planning
+- Standby generator installation (electrical side)
 - Circuits for outdoor kitchens, pools and garages
 - Chandeliers, pendants and under-cabinet lighting
 - Ceiling fans in high ceilings

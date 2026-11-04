@@ -58,7 +58,7 @@ Venice homes range from island cottages to brand-new builds, so we don't use one
 - 100 to 200 amp service upgrades
 - Meter can and service mast replacement
 - Generator hookups with an interlock or inlet box
-- Generator sizing and load planning
+- Whole-home and standby generator installation (electrical side)
 - Level 2 EV charger circuits and installation
 - Indoor and outdoor lighting, flood and motion lights
 - Ceiling fan installation and repair
