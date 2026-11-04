@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# finselectric.com migration (old vendor site -> this site), mapped 2026-11-03.
+# Source: the old site's own sitemap.xml and RSS feed (42 page URLs), read 2026-11-03.
+# Kept at the SAME address (no rule needed): /  /services  /services/electrical-panel-upgrades  /reviews
+#   /privacy  /terms. The home page's ranking for "panel upgrade venice fl" stays on / and the old panel page URL.
+# Forced (!) rules so they win over any file. Netlify matches with or without a trailing slash.
+# The www host -> apex redirect is set in Netlify's domain settings (LAUNCH_STEPS.md).
+# ---------------------------------------------------------------------------
+
+# Pages
+/about-us                                   /about                                     301!
+/contact-us                                 /contact                                   301!
+/photos                                     /about#photos                              301!
+/sitemap                                    /sitemap.xml                               301!
+/rss/all.xml                                /blog                                      301!
+
+# Services (the old 10 service pages -> the 5 new ones)
+/services/electrical-meter-services         /services/electrical-service-upgrades      301!
+/services/electrical-vehicle-chargers       /services/ev-charger-installation          301!
+/services/ceiling-fan-repair                /services/general-electrical               301!
+/services/commercial-electrical-services    /services/general-electrical               301!
+/services/electrical-remodeling             /services/general-electrical               301!
+/services/electrical-repair                 /services/general-electrical               301!
+/services/light-fixtures                    /services/general-electrical               301!
+/services/outlets-switches                  /services/general-electrical               301!
+/services/wiring                            /services/general-electrical               301!
+
+# Service areas (all 10 towns keep a page of their own)
+/areas-served                               /locations                                 301!
+/areas-served/venice-fl-electrician         /locations/venice                          301!
+/areas-served/sarasota-fl-electrician       /locations/sarasota                        301!
+/areas-served/bradenton-fl-electrician      /locations/bradenton                       301!
+/areas-served/lakewood-ranch-fl-electrician /locations/lakewood-ranch                  301!
+/areas-served/north-port-fl-electrician     /locations/north-port                      301!
+/areas-served/englewood-fl-electrician      /locations/englewood                       301!
+/areas-served/port-charlotte-fl-electrician /locations/port-charlotte                  301!
+/areas-served/punta-gorda-fl-electrician    /locations/punta-gorda                     301!
+/areas-served/siesta-key-fl-electrician     /locations/siesta-key                      301!
+/areas-served/longboat-key-fl-electrician   /locations/longboat-key                    301!
+
+# The vendor's 12 articles (their text was not migrated) -> the page that now answers the same question
+/electrical-tips                                                                          /blog                                   301!
+/electrical-tips/do-i-really-need-an-electrical-panel-upgrade-in-my-venice-home           /services/electrical-panel-upgrades     301!
+/electrical-tips/how-often-should-you-have-your-electrical-panel-inspected                /services/electrical-panel-upgrades     301!
+/electrical-tips/understanding-meter-can-installation-a-crucial-step-in-electrical-safety /services/electrical-service-upgrades   301!
+/electrical-tips/do-you-need-a-permit-for-an-ev-charger-installation-in-venice            /services/ev-charger-installation       301!
+/electrical-tips/choosing-the-right-light-fixtures-for-your-home                          /services/general-electrical            301!
+/electrical-tips/common-ceiling-fan-problems-and-how-to-fix-them                          /services/general-electrical            301!
+/electrical-tips/hidden-wiring-problems-in-older-florida-homes-and-how-to-spot-them       /services/general-electrical            301!
+/electrical-tips/is-it-time-to-rewire-your-venice-home-7-red-flags-to-watch-for           /services/general-electrical            301!
+/electrical-tips/remodeling-your-kitchen-dont-forget-these-electrical-upgrades            /services/general-electrical            301!
+/electrical-tips/the-benefits-of-electrical-remodeling-for-older-homes                    /services/general-electrical            301!
+/electrical-tips/whole-home-electrical-remodeling-what-venice-homeowners-should-budget-for /services/general-electrical           301!
+# An off-topic roof-cleaning article the vendor published on his site; nothing here matches it.
+/electrical-tips/soft-wash-vs-pressure-wash-which-method-is-best-for-roof-cleaning        /blog                                   301!
+
+# Old vendor asset folders (logo, favicon): send stray hits home rather than to a 404
+/fbm-data/*                                 /                                          301!
+/uplift-data/*                              /                                          301!

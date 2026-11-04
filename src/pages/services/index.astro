@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaRow from '../../components/CtaRow.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import PowerPath from '../../components/PowerPath.astro';
+import Reviews from '../../components/Reviews.astro';
+import { getServices } from '../../lib/content';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const services = await getServices();
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }];
+const ICON: Record<string, 'panel' | 'meter' | 'generator' | 'ev' | 'bulb'> = { panel: 'panel', service: 'meter', generator: 'generator', ev: 'ev', circuits: 'bulb' };
+---
+<Base title="Electrical Services in Venice, FL | Fins Electric" description="Panel and service upgrades, generator installation and hookups, EV chargers, lighting, wiring and repairs from a family-owned Venice, FL electrician." jsonLd={[breadcrumbSchema(crumbs)]}>
+  <PageHero heading="Electrical services, from the *panel* out" kicker="Services" lede="Everything we do connects back to your panel. Start with the job you have in mind, or call and we'll help you figure out what it is." crumbs={crumbs} where="services_hero" />
+  <section class="section tone-white">
+    <div class="wrap">
+      <div class="svc-grid svc-grid--all">
+        {services.map((s, i) => (
+          <a class="svc-card card-lift" href={`/services/${s.id}`}>
+            <span class="glare" aria-hidden="true"></span>
+            <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="svc-ic"><Icon name={ICON[s.data.diagram]} size={30} /></span>
+            <h2 class="h3like">{s.data.navLabel ?? s.data.name}</h2>
+            <p>{s.data.summary}</p>
+            <span class="card-link">Read more <span class="sr-only">about {s.data.name}</span><Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section tone-deep power-sec" aria-labelledby="pp-h" data-amb>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow eyebrow--dark"><span class="fin-dot" aria-hidden="true"></span>The big picture</p><h2 id="pp-h">How the pieces <em>connect</em></h2></div>
+      <PowerPath id="pp-services" />
+      <CtaRow where="services_index" tone="dark" booking />
+    </div>
+  </section>
+  <Reviews tone="sand" compact />
+</Base>

@@ -1,0 +1,71 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaRow from '../../components/CtaRow.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import { getLocations, getServices } from '../../lib/content';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema';
+import { hoursText, site, tel } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const entries = await getLocations();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: entries } }));
+}
+
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/locations/${entry.id}`;
+const services = await getServices();
+const nearby = d.nearby.map((slug) => all.find((l) => l.id === slug)).filter((l) => l !== undefined);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/locations' }, { name: d.name, path }];
+const jsonLd = [serviceSchema(`Electrician in ${d.city}, ${d.region}`, d.description, path, [`${d.city}, ${d.region}`]), breadcrumbSchema(crumbs), ...(d.faqs.length ? [faqSchema(d.faqs)] : [])];
+---
+<Base title={d.title} description={d.description} jsonLd={jsonLd}>
+  <PageHero heading={d.heading} kicker={d.kicker} lede={d.summary} crumbs={crumbs} where="area_hero">
+    <div slot="side" class="town-card">
+      <p class="town-card-k"><Icon name="pin" size={18} />{d.city}, {d.region}</p>
+      <p class="town-card-big">{d.county}</p>
+      <ul>
+        {services.map((s) => (<li><a href={`/services/${s.id}`}>{s.data.navLabel ?? s.data.name}</a></li>))}
+      </ul>
+      <p class="town-card-foot">{hoursText} · <a href={tel} data-cta="area_card" class="nowrap">{site.business.phone}</a></p>
+    </div>
+  </PageHero>
+
+  <section class="section tone-white body-sec">
+    <div class="wrap post-wrap">
+      <article class="prose"><Content /></article>
+      <aside class="aside" aria-label="Talk to us">
+        <div class="aside-card">
+          <p class="aside-k">Working in {d.city}</p>
+          <p class="aside-big">Need an electrician in {d.city}?</p>
+          <a class="btn btn-call btn-block" href={tel} data-cta="area_aside"><Icon name="phone" size={20} />Call {site.business.phone}</a>
+          <a class="btn btn-ghost btn-block" href={site.booking.jobberUrl} rel="noopener" data-book="area_aside"><Icon name="calendar" size={20} />{site.booking.label}</a>
+          <p class="aside-note"><Icon name="clock" size={16} />{hoursText}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section tone-foam" aria-labelledby="faq-h">
+    <div class="wrap wrap-narrow">
+      <Faq faqs={d.faqs} heading={`${d.city} questions`} />
+      <CtaRow where="area_faq" booking />
+    </div>
+  </section>
+
+  <Reviews tone="white" compact heading="What our *neighbors* say" id="area-reviews" />
+
+  {nearby.length > 0 && (
+    <section class="section tone-sand related" aria-labelledby="near-h">
+      <div class="wrap">
+        <h2 id="near-h" class="h-small">Nearby towns we cover</h2>
+        <div class="rel-grid">{nearby.map((l) => (<a class="svc-line" href={`/locations/${l.id}`}><Icon name="pin" size={20} /><span><b>{l.data.name}</b> {l.data.summary}</span><Icon name="arrow" size={18} /></a>))}</div>
+      </div>
+    </section>
+  )}
+</Base>

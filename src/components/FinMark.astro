@@ -1,0 +1,11 @@
+---
+// The Fins brand mark, redrawn from the logo: a shark fin cutting the logo's waterline. Used in the wordmark,
+// as the section bullet and as the favicon. `waves` adds the two swells under the fin.
+interface Props { size?: number; waves?: boolean; class?: string }
+const { size = 40, waves = true, class: className } = Astro.props;
+---
+<svg class:list={['finmark', className]} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path class="fin-body" d="M24 72C30 46 52 22 88 14c-10 9-17 21-19 35-1 8 2 13 8 17-6 2-10 5-11 10Z" />
+  <path class="fin-glint" d="M40 56c6-14 17-25 31-33-12 4-23 14-31 33Z" />
+  {waves && <path class="fin-wave" d="M4 78c14-6 26-6 38-1 10 4 22 5 34 1 8-3 14-5 22-4-8 4-14 9-24 11-12 2-22-1-33-5-11-4-23-5-37-2Z" />}
+</svg>

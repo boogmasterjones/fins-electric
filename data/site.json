@@ -1,0 +1,61 @@
+{
+  "site": {
+    "url": "https://finselectric.com",
+    "locale": "en-US",
+    "stage": "build",
+    "gaMeasurementId": "",
+    "googleSiteVerification": "",
+    "defaultOgImage": "/images/team/owner-at-open-van-waterfront.jpg"
+  },
+  "business": {
+    "name": "Fins Electric",
+    "legalName": "FINS ELECTRIC LLC",
+    "kind": "operating",
+    "schemaType": "Electrician",
+    "tagline": "Family-owned electrician in Venice, FL",
+    "description": "Fins Electric is a family-owned electrician based in Venice, FL, handling electrical panel and service upgrades, generator installation and hookups, EV charger installation, lighting, wiring and repairs for homes and businesses from Bradenton to Punta Gorda.",
+    "phone": "(941) 303-8839",
+    "email": "",
+    "regionLabel": "Sarasota, Manatee & Charlotte counties",
+    "alsoServing": ["Nokomis", "Osprey", "South Venice", "Laurel"],
+    "open24h": true,
+    "address": {
+      "street": "",
+      "city": "Venice",
+      "region": "FL",
+      "postalCode": "",
+      "showOnSite": false
+    },
+    "hours": [
+      { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00" }
+    ],
+    "hoursLabel": "Mon–Fri, 8 am–5 pm",
+    "facts": {
+      "familyOwned": true,
+      "licensed": false,
+      "insured": false,
+      "freeEstimates": false
+    },
+    "license": null,
+    "rating": { "value": 5.0, "count": 18, "asOf": "2026-11-03", "source": "Google" },
+    "googleMapsUrl": "https://maps.google.com/?cid=14633383358903491578",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61563789994045",
+      "https://www.instagram.com/finselectric/",
+      "https://maps.google.com/?cid=14633383358903491578"
+    ]
+  },
+  "booking": {
+    "label": "Schedule service",
+    "jobberUrl": "https://clienthub.getjobber.com/client_hubs/76306824-1f79-43e7-b792-175e0918dace/public/work_request/new?source=website"
+  },
+  "leads": {
+    "formName": "quote-request",
+    "hubertClientId": "51ab2d6b-73aa-4392-8d61-e9ec1c7fedb9",
+    "clientInbox": ""
+  },
+  "cta": {
+    "label": "Request a quote",
+    "href": "/#quote"
+  }
+}

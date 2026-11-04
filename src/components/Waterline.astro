@@ -1,0 +1,16 @@
+---
+// AMBIENT (the site's one quiet background layer): the logo's waterline drifting slowly, with a thin pulse of
+// current running along it. Waves from the logo, current from the trade. Transform/opacity only; it pauses when
+// off screen (main.js adds .paused). Decorative, hidden from assistive tech.
+interface Props { tone?: 'light' | 'dark'; class?: string; flip?: boolean }
+const { tone = 'light', class: className, flip = false } = Astro.props;
+const wave = (y: number, a: number) => {
+  // one 1200-unit period, drawn twice so the strip can loop seamlessly
+  const seg = (x: number) => `C${x + 150} ${y - a} ${x + 300} ${y - a} ${x + 450} ${y} S${x + 750} ${y + a} ${x + 900} ${y} S${x + 1100} ${y - a * 0.6} ${x + 1200} ${y}`;
+  return `M0 ${y}${seg(0)}${seg(1200)}`;
+};
+---
+<div class:list={['waterline', `waterline--${tone}`, flip && 'waterline--flip', className]} aria-hidden="true" data-amb>
+  <div class="wl-strip wl-a"><svg viewBox="0 0 2400 80" preserveAspectRatio="none"><path class="wl-sw" d={wave(46, 16)} /><path class="wl-current" d={wave(46, 16)} pathLength="2400" /></svg></div>
+  <div class="wl-strip wl-b"><svg viewBox="0 0 2400 80" preserveAspectRatio="none"><path class="wl-sw" d={wave(58, 12)} /></svg></div>
+</div>

@@ -1,0 +1,45 @@
+---
+// The blog index. Hubert's blog writer adds one Markdown file per article to content/blog/ (README content contract);
+// it shows up here, in the sitemap and in llms.txt automatically. While there are no articles the page is noindex.
+import Base from '../../layouts/Base.astro';
+import CtaRow from '../../components/CtaRow.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import Picture from '../../components/Picture.astro';
+import { formatDate, getPosts, getServices, readingTime } from '../../lib/content';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const posts = await getPosts();
+const services = await getServices();
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Electrical tips', path: '/blog' }];
+---
+<Base title="Electrical Tips for SW Florida Homes | Fins Electric" description="Plain-English electrical tips for Southwest Florida homeowners on panels, service upgrades, generators and EV chargers from a family-owned Venice electrician." noindex={posts.length === 0} jsonLd={[breadcrumbSchema(crumbs)]}>
+  <PageHero heading="Electrical tips, in *plain English*" kicker="Tips & guides" lede="Short, practical guides for Southwest Florida homes: panels, meters, generators, EV chargers and the everyday stuff." crumbs={crumbs} where="blog_hero" />
+  <section class="section tone-white">
+    <div class="wrap">
+      {posts.length === 0 ? (
+        <div class="empty-blog">
+          <p class="h-small">Our first guides are on the way.</p>
+          <p>Until then, our service pages answer the questions we hear most:</p>
+          <ul class="rel-grid">{services.map((s) => (<li><a class="svc-line" href={`/services/${s.id}`}><span><b>{s.data.navLabel ?? s.data.name}</b> {s.data.summary}</span><Icon name="arrow" size={18} /></a></li>))}</ul>
+        </div>
+      ) : (
+        <div class="post-grid">
+          {posts.map((p) => (
+            <a class="post-card card-lift" href={`/blog/${p.id}`}>
+              <span class="glare" aria-hidden="true"></span>
+              {p.data.image ? <div class="post-img"><Picture src={p.data.image} alt={p.data.imageAlt ?? ''} sizes="(max-width: 760px) 92vw, 380px" /></div> : <div class="post-img post-img--mark" aria-hidden="true"><Icon name="bolt" size={40} /></div>}
+              <div class="post-body">
+                {p.data.category && <span class="cat">{p.data.category}</span>}
+                <h2 class="h3like">{p.data.title}</h2>
+                <p>{p.data.description}</p>
+                <span class="post-meta">{formatDate(p.data.date)} · {readingTime(p.body ?? '')}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+      <CtaRow where="blog_index" booking />
+    </div>
+  </section>
+</Base>

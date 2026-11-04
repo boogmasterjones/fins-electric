@@ -1,0 +1,65 @@
+---
+// SIGNATURE: how power reaches a home, drawn once as the current flows: FPL's line -> meter -> the panel -> the
+// circuits, the EV charger and the generator. It explains the three focus services (the panel sits at the heart of
+// all of them) and every step links to its page. Plays once in view (main.js adds .play); without JS, and once
+// played, the finished drawing is what shows. `focus` lights one part for a service page.
+interface Props { focus?: 'panel' | 'service' | 'generator' | 'ev' | 'circuits' | 'all'; animate?: boolean; legend?: boolean; id?: string; caption?: string }
+const { focus = 'all', animate = true, legend = true, id = 'power-path', caption } = Astro.props;
+const steps = [
+  { n: 1, key: 'service', title: "FPL's line comes in", text: 'The utility owns the line and the meter.', href: '/services/electrical-service-upgrades', link: 'Service & meter upgrades' },
+  { n: 2, key: 'service', title: 'Meter can & mast', text: 'Yours to keep sound; storms and age wear them.', href: '/services/electrical-service-upgrades', link: 'Service & meter upgrades' },
+  { n: 3, key: 'panel', title: 'The panel, the heart of it', text: 'Every circuit, charger and generator runs through it.', href: '/services/electrical-panel-upgrades', link: 'Panel upgrades' },
+  { n: 4, key: 'circuits', title: 'Lights & circuits', text: 'Fixtures, fans, outlets, wiring and repairs.', href: '/services/general-electrical', link: 'Lighting, wiring & repairs' },
+  { n: 5, key: 'ev', title: 'EV charger', text: 'A dedicated 240-volt circuit, sized to your panel.', href: '/services/ev-charger-installation', link: 'EV chargers' },
+  { n: 6, key: 'generator', title: 'Generator', text: 'Connected safely through a transfer switch or interlock.', href: '/services/generator-installation', link: 'Generators' },
+];
+---
+<figure class:list={['pp', animate && 'pp-anim']} id={id} data-focus={focus} data-pp>
+  <svg class="pp-svg" viewBox="0 0 800 380" role="img" aria-labelledby={`${id}-t`}>
+    <title id={`${id}-t`}>Drawing of how power reaches a home: the utility line, the meter, the electrical panel, then the lights and circuits, an EV charger and a generator.</title>
+    <path class="pp-house" d="M160 340V158L330 66l170 92v182" />
+    <path class="pp-ground" d="M20 340H780" />
+    <g class="pp-node n-service">
+      <path class="pp-pole" d="M60 340V40M34 58h52M40 76h40" />
+      <path class="wire w1" pathLength="1" d="M84 60Q150 104 212 96" />
+      <path class="wire w2" pathLength="1" d="M212 96V164" />
+      <rect class="pp-box" x="186" y="164" width="52" height="64" rx="8" />
+      <circle class="pp-dial" cx="212" cy="196" r="17" />
+      <path class="pp-needle" d="M212 196l8-8" />
+    </g>
+    <path class="wire w3 n-service" pathLength="1" d="M212 228V262H300" />
+    <g class="pp-node n-panel">
+      <rect class="pp-box pp-panel" x="300" y="196" width="96" height="128" rx="8" />
+      {[0, 1, 2, 3, 4].map((r) => [0, 1].map((c) => <rect class="brk" style={`--b:${r * 2 + c}`} x={314 + c * 38} y={210 + r * 21} width="30" height="11" rx="2.5" />))}
+    </g>
+    <g class="pp-node n-circuits">
+      <path class="wire w4" pathLength="1" d="M396 214H470Q496 214 512 186L540 128H626" />
+      <circle class="pp-icon" cx="648" cy="128" r="22" /><path class="pp-icon" d="M638 152v8h20v-8M641 168h14M640 134c3-9 13-9 16 0" />
+    </g>
+    <g class="pp-node n-ev">
+      <path class="wire w5" pathLength="1" d="M396 262H612" />
+      <path class="pp-icon" d="M622 286v-26l9-17h46l9 17v26zM622 286h64M632 271h.1M676 271h.1M655 247l-6 10h8l-6 10" />
+    </g>
+    <g class="pp-node n-generator">
+      <path class="wire w6" pathLength="1" d="M396 306H500" />
+      <rect class="pp-box pp-ts" x="500" y="292" width="32" height="28" rx="5" />
+      <path class="wire w7" pathLength="1" d="M612 316H532" />
+      <rect class="pp-icon" x="616" y="296" width="76" height="44" rx="7" />
+      <path class="pp-icon" d="M656 304l-8 13h12l-8 13" />
+    </g>
+    {[[60, 22, 1], [262, 196, 2], [348, 176, 3], [720, 112, 4], [720, 262, 5], [720, 318, 6]].map(([x, y, n]) => (
+      <g class={`pp-badge b${n}`}><circle cx={x} cy={y} r="15" /><text x={x} y={y + 5}>{n}</text></g>
+    ))}
+  </svg>
+  {legend && (
+    <ol class="pp-legend">
+      {steps.map((s) => (
+        <li class={`lg-i lg-${s.n}`} data-key={s.key}>
+          <span class="lg-n" aria-hidden="true">{s.n}</span>
+          <span class="lg-t"><b>{s.title}</b> <span class="lg-d">{s.text}</span> <a href={s.href}>{s.link}<span class="sr-only"> (step {s.n})</span></a></span>
+        </li>
+      ))}
+    </ol>
+  )}
+  {caption && <figcaption class="pp-cap">{caption}</figcaption>}
+</figure>

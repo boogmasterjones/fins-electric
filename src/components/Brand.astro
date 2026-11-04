@@ -1,0 +1,10 @@
+---
+import FinMark from './FinMark.astro';
+import { site } from '../lib/site';
+interface Props { sub?: string }
+const { sub = 'Venice, FL · Family-owned' } = Astro.props;
+---
+<a class="brand" href="/" aria-label={`${site.business.name}, home`}>
+  <FinMark size={44} class="brand-fin" />
+  <span class="brand-text"><span class="brand-name">Fins<span> Electric</span></span><span class="brand-sub">{sub}</span></span>
+</a>

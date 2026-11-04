@@ -1,0 +1,12 @@
+---
+interface Props { faqs: { question: string; answer: string }[]; heading?: string; id?: string }
+const { faqs, heading = 'Questions we hear', id = 'faq' } = Astro.props;
+---
+{faqs.length > 0 && (
+  <div class="faq" id={id}>
+    <h2 id={`${id}-h`}>{heading}</h2>
+    <div class="faq-list">
+      {faqs.map((f) => (<details class="faq-item"><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+    </div>
+  </div>
+)}

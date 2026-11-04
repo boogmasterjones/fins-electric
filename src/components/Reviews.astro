@@ -1,0 +1,39 @@
+---
+// Real Google reviews only, word for word, credited as Google shows the name (SITE_RULES 3.10). The rating line is
+// shown only while data/site.json's Google read is fresh (ratingText). No rating or review structured data (3.2).
+import Icon from './Icon.astro';
+import reviews from '../../data/reviews.json';
+import { ratingText, site } from '../lib/site';
+interface Props { heading?: string; id?: string; tone?: 'sand' | 'white' | 'foam'; compact?: boolean }
+const { heading = 'What our *neighbors* say', id = 'reviews', tone = 'sand', compact = false } = Astro.props;
+import { emHtml } from '../lib/text';
+const rating = ratingText();
+const list = compact ? reviews.reviews.slice(0, 3) : reviews.reviews;
+---
+<section class:list={['section', `tone-${tone}`, 'reviews']} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <div class="rev-head">
+      <div>
+        <p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>Google reviews</p>
+        <h2 id={`${id}-h`} set:html={emHtml(heading)} />
+      </div>
+      {rating && (
+        <a class="rev-score" href={site.business.googleMapsUrl} rel="noopener" target="_blank">
+          <span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={18} />)}</span>
+          <span><b>{rating}</b><small>Read on {new Date(`${site.business.rating!.asOf}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })} · see them all on Google</small></span>
+        </a>
+      )}
+    </div>
+    <div class="rev-grid">
+      {list.map((r) => (
+        <figure class="rcard card-lift">
+          <span class="glare" aria-hidden="true"></span>
+          <span class="stars" role="img" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span>
+          <blockquote><p>{r.text}</p></blockquote>
+          <figcaption><span class="rev-av" aria-hidden="true">{r.name.charAt(0)}</span><span><b>{r.name}</b><small>Google review</small></span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="rev-more"><a href={site.business.googleMapsUrl} rel="noopener" target="_blank">Read every review on Google <Icon name="arrow" size={16} /></a></p>
+  </div>
+</section>

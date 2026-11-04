@@ -1,0 +1,12 @@
+---
+// The van-wrap livery: the three sweeping slate, navy and steel bands from the side of the Fins van, used as the
+// hero backdrop behind the photo. Static (the motion on the page is the waterline and the power path).
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg class:list={['livery', className]} viewBox="0 0 900 700" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+  <path class="lv-steel" d="M900 40C760 120 640 260 560 700H900Z" />
+  <path class="lv-navy" d="M900 150C800 220 700 360 650 700H900Z" />
+  <path class="lv-slate" d="M900 300C840 360 780 480 760 700H900Z" />
+  <path class="lv-line" d="M520 700C600 300 760 110 900 0" />
+</svg>

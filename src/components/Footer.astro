@@ -1,0 +1,67 @@
+---
+// Footer with its own closing CTA panel, so a page never ends on a plain section (SITE_RULES 2.1).
+// Column titles are not headings (8.8); on phones the two link lists fold into accordions.
+import Brand from './Brand.astro';
+import CtaRow from './CtaRow.astro';
+import Icon from './Icon.astro';
+import Waterline from './Waterline.astro';
+import { navLinks } from '../lib/nav';
+import { hoursText, site, tel } from '../lib/site';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+const { services, areas } = await navLinks();
+const year = new Date().getFullYear();
+const social = [
+  { href: site.business.sameAs.find((u) => u.includes('facebook')), label: 'Facebook' },
+  { href: site.business.sameAs.find((u) => u.includes('instagram')), label: 'Instagram' },
+  { href: site.business.googleMapsUrl, label: 'Google' },
+].filter((s) => s.href);
+---
+<footer class="site-footer">
+  <Waterline tone="dark" class="foot-water" />
+  <div class="wrap">
+    {cta && (
+      <div class="foot-cta">
+        <div>
+          <p class="foot-big">Panels, generators, EV chargers, and everything in between.</p>
+          <p>A family-owned electrician from Venice. Call, book online or send a quick request.</p>
+        </div>
+        <CtaRow where="footer_cta" tone="dark" booking />
+      </div>
+    )}
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <Brand />
+        <p>Family-owned electrician based in Venice, FL, working from Bradenton to Punta Gorda.</p>
+        <ul class="foot-social" aria-label="Find us online">{social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>
+      </div>
+      <nav class="foot-acc" aria-labelledby="ft-services">
+        <p class="foot-title" id="ft-services">Services<button class="foot-tog" type="button" aria-expanded="false" aria-controls="ft-services-list"><span class="sr-only">Show the service links</span></button></p>
+        <ul id="ft-services-list">{services.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <nav class="foot-acc" aria-labelledby="ft-areas">
+        <p class="foot-title" id="ft-areas">Service areas<button class="foot-tog" type="button" aria-expanded="false" aria-controls="ft-areas-list"><span class="sr-only">Show the area links</span></button></p>
+        <ul id="ft-areas-list" class="foot-areas">{areas.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <div>
+        <p class="foot-title">Contact</p>
+        <ul class="foot-contact">
+          <li><Icon name="phone" size={18} /><a class="tel" href={tel} data-cta="footer">{site.business.phone}</a></li>
+          <li><Icon name="clock" size={18} /><span>{hoursText}</span></li>
+          <li><Icon name="calendar" size={18} /><a href={site.booking.jobberUrl} rel="noopener" data-book="footer">{site.booking.label} online</a></li>
+          <li><Icon name="pin" size={18} /><span>Based in {site.business.address.city}, {site.business.address.region}</span></li>
+        </ul>
+        <ul class="foot-more">
+          <li><a href="/about">About the family</a></li>
+          <li><a href="/reviews">Reviews</a></li>
+          <li><a href="/blog">Electrical tips</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} {site.business.legalName}. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>Electrician serving Venice, Sarasota, North Port, Englewood, Port Charlotte, Punta Gorda, Bradenton, Lakewood Ranch, Siesta Key &amp; Longboat Key</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+// Inner-page hero: breadcrumb, kicker, the one H1, the summary and the Call + secondary row; the right side takes a
+// real photo, the power-path drawing (pages without job photos yet) or nothing.
+import CtaRow from './CtaRow.astro';
+import FinMark from './FinMark.astro';
+import Livery from './Livery.astro';
+import Photo from './Photo.astro';
+import Waterline from './Waterline.astro';
+import { emHtml } from '../lib/text';
+interface Props { heading: string; kicker?: string; lede?: string; crumbs?: { name: string; path: string }[]; photo?: { src: string; alt: string }; where: string; booking?: boolean; cta?: boolean; compact?: boolean }
+const { heading, kicker, lede, crumbs = [], photo, where, booking = true, cta = true, compact = false } = Astro.props;
+const hasSide = Boolean(photo) || Astro.slots.has('side');
+---
+<section class:list={['hero', 'page-hero', hasSide && 'page-hero--side', compact && 'page-hero--compact']} aria-labelledby="page-h">
+  <Livery class="livery--soft" />
+  <div class="wrap page-hero-grid">
+    <div class="page-hero-copy">
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => (<li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>))}</ol></nav>
+      )}
+      {kicker && <p class="chip chip-kicker"><FinMark size={20} waves={false} />{kicker}</p>}
+      <h1 id="page-h" set:html={emHtml(heading)} />
+      {lede && <p class="lede">{lede}</p>}
+      {cta && <CtaRow where={where} booking={booking} />}
+    </div>
+    {hasSide && (
+      <div class="page-hero-side">
+        {photo ? <div class="hero-frame card-lift"><Photo src={photo.src} alt={photo.alt} sizes="(max-width: 760px) 92vw, 520px" eager /><span class="glare" aria-hidden="true"></span></div> : <slot name="side" />}
+      </div>
+    )}
+  </div>
+  <Waterline tone="light" class="hero-water" />
+</section>

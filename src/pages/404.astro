@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { getServices } from '../lib/content';
+const services = await getServices();
+---
+<Base title="Page Not Found | Fins Electric" description="That page isn't here. Find panel upgrades, generators, EV chargers and more from Fins Electric, a family-owned electrician in Venice, FL." noindex>
+  <PageHero heading="This page *swam off*" kicker="404 · not found" lede="The page you were after isn't here, maybe from our old website. These are the pages most people are looking for:" where="404_hero" />
+  <section class="section tone-white">
+    <div class="wrap wrap-narrow">
+      <ul class="rel-grid">
+        {services.map((s) => (<li><a class="svc-line" href={`/services/${s.id}`}><span><b>{s.data.navLabel ?? s.data.name}</b> {s.data.summary}</span><Icon name="arrow" size={18} /></a></li>))}
+        <li><a class="svc-line" href="/locations"><span><b>Service areas</b> Venice to Punta Gorda, Bradenton and the keys.</span><Icon name="arrow" size={18} /></a></li>
+        <li><a class="svc-line" href="/contact"><span><b>Contact</b> Call, book online or send a quick request.</span><Icon name="arrow" size={18} /></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,30 @@
+{
+  "readOn": "2026-11-03",
+  "source": "Google Maps listing for Fins Electric (maps.google.com/?cid=14633383358903491578), the three reviews the public listing shows. Copied word for word, names as shown. Google shows only relative dates (\"a year ago\"), so the month is given as read on the date above.",
+  "reviews": [
+    {
+      "id": "mary",
+      "name": "Mary Phillips",
+      "short": "Mary P.",
+      "when": "about a year before Nov 2026",
+      "service": "circuits",
+      "text": "Fin’s Electric did a fabulous job installing lights on our boat dock and around the house (porch lights, flood lights, motion lights, patio lights, lamppost). Educated us on options and pricing differences. Honest, timely, quality work… we highly recommend them. Very professional in every way."
+    },
+    {
+      "id": "michael",
+      "name": "Michael Ernsting",
+      "short": "Michael E.",
+      "when": "about a year before Nov 2026",
+      "service": "all",
+      "text": "If you need an electrician, look no further. Professional, friendly, and listens to what you want instead of pushing an agenda. He was in and out with our project before I would have even figured out which breaker was for that part of the house!"
+    },
+    {
+      "id": "jason",
+      "name": "Jason Bergeron",
+      "short": "Jason B.",
+      "when": "about two years before Nov 2026",
+      "service": "circuits",
+      "text": "Stephen did a great job switching some fixtures around in my house and installing a flood light. He was clean, respectful of my dogs and does high quality work. Thanks again!"
+    }
+  ]
+}

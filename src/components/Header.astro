@@ -1,0 +1,41 @@
+---
+// Header: the fin wordmark, the menu (services and areas as drop-downs) and the phone, always visible and
+// tap-to-call (SITE_RULES 2.4). Compact once the visitor scrolls; on phones it tucks away on scroll down (main.js).
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { navLinks } from '../lib/nav';
+import { hoursText, site, tel } from '../lib/site';
+const { services, areas } = await navLinks();
+---
+<header class="site-head" data-head>
+  <div class="wrap head-wrap">
+    <Brand />
+    <nav class="nav" id="main-nav" aria-label="Main">
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-services">Services <Icon name="chev" size={12} /></button>
+        <div class="drop" id="drop-services">
+          {services.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a class="drop-all" href="/services">All services</a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-areas">Areas <Icon name="chev" size={12} /></button>
+        <div class="drop drop-cols" id="drop-areas">
+          {areas.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a class="drop-all" href="/locations">All areas</a>
+        </div>
+      </div>
+      <a href="/about">About</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Tips</a>
+      <a href="/contact">Contact</a>
+      <a class="btn btn-ghost nav-book" href={site.booking.jobberUrl} rel="noopener" data-book="menu"><Icon name="calendar" size={18} />{site.booking.label}</a>
+      <a class="btn btn-call nav-call" href={tel} data-cta="menu"><Icon name="phone" size={18} />Call {site.business.phone}</a>
+    </nav>
+    <div class="head-call">
+      <a class="head-num" href={tel} data-cta="header"><span class="head-hours">{hoursText}</span><span class="nowrap">{site.business.phone}</span></a>
+      <a class="btn-sq btn-sq-call" href={tel} data-cta="header_button" aria-label={`Call ${site.business.name} at ${site.business.phone}`}><Icon name="phone" size={21} /></a>
+      <button class="btn-sq menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open the menu"><span></span></button>
+    </div>
+  </div>
+</header>

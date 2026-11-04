@@ -1,0 +1,15 @@
+---
+// The Call + secondary pair (SITE_RULES 2.1). Every tel: link carries data-cta, so main.js fires GA4 call_click with
+// the page and the placement.
+import Icon from './Icon.astro';
+import { hoursText, site, tel } from '../lib/site';
+interface Props { where: string; tone?: 'light' | 'dark'; booking?: boolean; note?: boolean; class?: string }
+const { where, tone = 'light', booking = false, note = true, class: className } = Astro.props;
+---
+<div class:list={['cta-row', `cta-row--${tone}`, className]}>
+  <a class="btn btn-call" href={tel} data-cta={where}><Icon name="phone" size={20} /><span>Call <span class="nowrap">{site.business.phone}</span></span></a>
+  {booking
+    ? <a class="btn btn-ghost" href={site.booking.jobberUrl} rel="noopener" data-book={where}><Icon name="calendar" size={20} />{site.booking.label}</a>
+    : <a class="btn btn-ghost" href={site.cta.href} data-quote={where}>{site.cta.label}<Icon name="arrow" size={18} /></a>}
+  {note && <p class="cta-note"><Icon name="clock" size={16} />{hoursText}</p>}
+</div>
