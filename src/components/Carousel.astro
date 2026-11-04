@@ -1,26 +1,27 @@
 ---
-// Photo filmstrip: real work first, then the family (SITE_RULES 4.3). Arrows, keys, swipe and drag, a 2.5 s
-// autoplay that pauses on hover, focus, touch, off screen and in background tabs, and a visible Pause button (8.7, 9.8).
-// The one small animation is the current-blue progress line under the counter.
+// Photo carousel on brushed aluminium: real work first, then the family (SITE_RULES 4.3), each in full colour with a
+// label-maker caption. Arrows, keys, swipe and drag, a 2.6 s autoplay that pauses on hover, focus, touch, off screen and
+// in background tabs, and a visible Pause button (8.7, 9.8). Tall photos get a tall frame so nothing is cropped badly.
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
+import { imageInfo } from '../lib/images';
 interface Props { items: { photo: string; alt: string; caption?: string }[]; label?: string }
 const { items, label = 'Photos of our work and our family' } = Astro.props;
+const shapes = await Promise.all(items.map(async (it) => { const i = await imageInfo(it.photo); return i ? i.height > i.width : false; }));
 ---
-<div class="strip" data-strip data-autoplay="2500" role="region" aria-roledescription="carousel" aria-label={label}>
-  <div class="strip-track" data-track tabindex="0">
+<div class="car" data-strip data-autoplay="2600" role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class="car-track" data-track tabindex="0" aria-label="Photos. Use the arrow keys to move through them">
     {items.map((it, i) => (
-      <figure class="shot" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}>
-        <Photo src={it.photo} alt={it.alt} sizes="(max-width: 760px) 82vw, 420px" />
-        {it.caption && <figcaption>{it.caption}</figcaption>}
-      </figure>
+      <div class:list={['slide', shapes[i] && 'slide--tall']} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}>
+        <Photo src={it.photo} alt={it.alt} sizes={shapes[i] ? '(max-width: 860px) 190px, 330px' : '(max-width: 860px) 375px, 660px'} />
+        {it.caption && <span class="dymo">{it.caption}</span>}
+      </div>
     ))}
   </div>
-  <div class="strip-ctrl">
-    <p class="strip-count" data-count aria-live="polite">01<span>/ {items.length}</span></p>
-    <span class="strip-bar" aria-hidden="true"><i data-bar></i></span>
-    <button class="strip-btn strip-pause" type="button" data-pause aria-pressed="false">Pause</button>
-    <button class="strip-btn" type="button" data-prev aria-label="Previous photo"><Icon name="arrow" size={18} class="flip" /></button>
-    <button class="strip-btn" type="button" data-next aria-label="Next photo"><Icon name="arrow" size={18} /></button>
+  <div class="car-ctl wrap">
+    <p class="car-count" data-count aria-live="polite">01<span> / {String(items.length).padStart(2, '0')}</span></p>
+    <button class="car-btn car-pause" type="button" data-pause aria-pressed="false">Pause</button>
+    <button class="car-btn" type="button" data-prev aria-label="Previous photo"><Icon name="arrow" size={20} class="flip" /></button>
+    <button class="car-btn" type="button" data-next aria-label="Next photo"><Icon name="arrow" size={20} /></button>
   </div>
 </div>

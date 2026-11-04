@@ -1,0 +1,18 @@
+---
+// The sticky "talk to us" card beside long copy: a small steel enclosure with the number, Call and online booking.
+import Icon from './Icon.astro';
+import { hoursText, site, tel } from '../lib/site';
+interface Props { kicker: string; heading: string; where: string }
+const { kicker, heading, where } = Astro.props;
+---
+<aside class="aside" aria-label="Talk to us">
+  <div class="plate-card aside-card">
+    <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span>
+    <p class="aside-k">{kicker}</p>
+    <p class="aside-big">{heading}</p>
+    <a class="btn btn--live btn--block" href={tel} data-cta={where}><Icon name="phone" size={20} />Call {site.business.phone}</a>
+    <a class="btn btn--steel btn--block" href="#quote" data-quote={where}>{site.cta.label}</a>
+    <a class="textlink" href={site.booking.jobberUrl} rel="noopener" data-book={where}><Icon name="calendar" size={18} />{site.booking.label} online</a>
+    <p class="aside-note"><span class="led" aria-hidden="true"></span>{hoursText}</p>
+  </div>
+</aside>

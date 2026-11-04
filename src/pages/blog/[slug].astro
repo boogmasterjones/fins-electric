@@ -1,15 +1,15 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Aside from '../../components/Aside.astro';
 import CtaRow from '../../components/CtaRow.astro';
 import Faq from '../../components/Faq.astro';
-import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
-import Picture from '../../components/Picture.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
 import Reviews from '../../components/Reviews.astro';
 import { formatDate, getPosts, readingTime } from '../../lib/content';
 import { blogPostingSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
-import { hoursText, site, tel } from '../../lib/site';
+import { site } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -32,33 +32,20 @@ const cut = h2s.length >= 2 ? h2s[Math.floor(h2s.length / 2)] : -1;
 const first = cut > 0 ? html.slice(0, cut) : html;
 const second = cut > 0 ? html.slice(cut) : '';
 ---
-<Base title={pageTitle} description={d.description} image={d.image} ogType="article" jsonLd={jsonLd}>
-  <PageHero heading={d.title} kicker={d.category ?? 'Electrical tips'} lede={d.description} crumbs={crumbs} where="post_hero" />
-  <section class="section tone-white body-sec">
+<Base title={pageTitle} description={d.description} image={d.image} imageAlt={d.imageAlt} ogType="article" jsonLd={jsonLd}>
+  <PageHero heading={d.title} kicker={d.category ?? 'Electrical tips'} lede={d.description} crumbs={crumbs} where="post_hero" quote="#quote" photo={d.image ? { src: d.image, alt: d.imageAlt ?? '' } : undefined} />
+  <section class="band paper lt" aria-label="Article">
     <div class="wrap post-wrap">
       <article class="prose">
         <p class="post-meta">{d.updatedAt ? `Updated ${formatDate(d.updatedAt)}` : `Published ${formatDate(d.date)}`} · {readingTime(post.body ?? '')} · By {d.author ?? site.business.name}</p>
-        {d.image && <Picture src={d.image} alt={d.imageAlt ?? ''} class="post-photo" sizes="(max-width: 1100px) 92vw, 720px" />}
         <Fragment set:html={first} />
-        {second && <CtaRow where="post_mid" class="mid-cta" />}
+        {second && <CtaRow where="post_mid" quote="#quote" class="mid-cta" />}
         <Fragment set:html={second} />
       </article>
-      <aside class="aside" aria-label="Talk to us">
-        <div class="aside-card">
-          <p class="aside-k">Family-owned in Venice</p>
-          <p class="aside-big">Rather have us look at it?</p>
-          <a class="btn btn-call btn-block" href={tel} data-cta="post_aside"><Icon name="phone" size={20} />Call {site.business.phone}</a>
-          <a class="btn btn-ghost btn-block" href={site.booking.jobberUrl} rel="noopener" data-book="post_aside"><Icon name="calendar" size={20} />{site.booking.label}</a>
-          <p class="aside-note"><Icon name="clock" size={16} />{hoursText}</p>
-        </div>
-      </aside>
+      <Aside kicker="Family-owned in Venice" heading="Rather have us look at it?" where="post_aside" />
     </div>
   </section>
-  <section class="section tone-foam" aria-labelledby="faq-h">
-    <div class="wrap wrap-narrow">
-      <Faq faqs={d.faqs} />
-      <CtaRow where="post_end" booking />
-    </div>
-  </section>
-  <Reviews tone="white" compact />
+  {d.faqs.length > 0 && <section class="band dk" aria-label="Questions"><div class="wrap"><Faq faqs={d.faqs} /></div></section>}
+  <QuoteSection formId="pf" where="post" />
+  <Reviews compact where="post" quote="#quote" />
 </Base>

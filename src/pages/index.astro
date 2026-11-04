@@ -1,181 +1,145 @@
 ---
-// Homepage. Order (SITE_RULES 1.1): hero -> photo carousel -> quote form -> reviews, then services, the power-path
-// signature, the family, the towns and the FAQ. A CTA row ends every other section (2.1).
+// Homepage, design A "Breaker Room". Order (SITE_RULES 1.1): hero -> photo carousel -> quote form -> reviews, then the
+// services as circuits, the power-path signature, the family, the towns and the FAQ. A CTA row ends every other section.
 import Base from '../layouts/Base.astro';
 import Carousel from '../components/Carousel.astro';
+import Circuits from '../components/Circuits.astro';
 import CtaRow from '../components/CtaRow.astro';
 import Faq from '../components/Faq.astro';
 import FinMark from '../components/FinMark.astro';
-import Icon from '../components/Icon.astro';
-import Livery from '../components/Livery.astro';
 import Photo from '../components/Photo.astro';
 import PowerPath from '../components/PowerPath.astro';
-import QuoteForm from '../components/QuoteForm.astro';
+import QuoteSection from '../components/QuoteSection.astro';
 import Reviews from '../components/Reviews.astro';
-import Waterline from '../components/Waterline.astro';
-import { getHome, getLocations, getServices } from '../lib/content';
+import { getHome, getLocations } from '../lib/content';
 import { faqSchema } from '../lib/schema';
-import { hoursText, ratingText, site, tel } from '../lib/site';
+import { hoursText, ratingText, site } from '../lib/site';
 import { emHtml } from '../lib/text';
 
 const home = await getHome();
 const d = home.data;
-const [services, locations] = await Promise.all([getServices(), getLocations()]);
-const focus = services.slice(0, 4);
-const other = services.slice(4);
-const rating = ratingText();
-const SERVICE_ICON: Record<string, 'panel' | 'meter' | 'generator' | 'ev' | 'bulb'> = { panel: 'panel', service: 'meter', generator: 'generator', ev: 'ev', circuits: 'bulb' };
+const locations = await getLocations();
+const rating = ratingText() ? site.business.rating : null;
 const jsonLd = d.faqs.length ? [faqSchema(d.faqs)] : [];
+const kicker = [d.kicker, site.business.open24h ? hoursText : null].filter(Boolean).join(' · ');
+// Three real jobs fanned out on the proof card (decorative: the card's text says what it is).
+const proof = ['/images/work/panel-breakers-hands.jpg', '/images/work/crystal-fixture-closeup.jpg', '/images/work/meter-bank-job.jpg'];
 ---
-<Base title={d.title} description={d.description} image={d.image} jsonLd={jsonLd} bodyClass="is-home">
-  <!-- HERO: headline left on white; the owner at his van on the waterfront right, over the van-wrap livery -->
-  <section class="hero hero-home" aria-labelledby="hero-h">
-    <Livery />
+<Base title={d.title} description={d.description} image={d.image} imageAlt={d.imageAlt} jsonLd={jsonLd} bodyClass="is-home">
+  <!-- HERO: brushed graphite, the owner at a panel, and a real-photo proof card with the Google rating -->
+  <section class="hero hero-home" aria-labelledby="hero-h" data-hero>
+    <div class="sheen" data-amb aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="chip chip-kicker"><FinMark size={22} waves={false} />{d.kicker}</p>
+        <p class="tape tape--dark">{kicker}</p>
         <h1 id="hero-h" set:html={emHtml(d.heading)} />
-        <div class="hero-intro">
-          <div class="hero-float" aria-hidden="true" data-phone-photo>
-            <Photo src={d.image!} alt={d.imageAlt!} sizes="(max-width: 760px) 44vw, 520px" eager />
-          </div>
-          <p class="lede">{d.intro}</p>
-        </div>
-        <CtaRow where="hero" class="hero-cta" />
-        <p class="hero-book"><Icon name="calendar" size={18} />Prefer to pick a time? <a href={site.booking.jobberUrl} rel="noopener" data-book="hero">{site.booking.label} online</a></p>
+        <p class="lede">{d.intro}</p>
+        <CtaRow where="hero" quote="#quote" xl sweep />
       </div>
       <div class="hero-visual">
-        <div class="hero-frame card-lift">
-          <Photo src={d.image!} alt={d.imageAlt!} sizes="(max-width: 760px) 44vw, 520px" eager />
-          <span class="glare" aria-hidden="true"></span>
-        </div>
-        {rating && <a class="float-chip fc-rating" href="#reviews"><span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={14} />)}</span>{rating}</a>}
-        <p class="float-chip fc-hours"><span class="pulse" aria-hidden="true"></span>{hoursText}</p>
-        <p class="float-chip fc-family"><FinMark size={20} waves={false} />Family-owned in Venice</p>
+        <figure class="hero-photo">
+          <Photo src={d.image!} alt={d.imageAlt!} sizes="(max-width: 960px) 92vw, 570px" eager />
+        </figure>
+        <a class="proof-card" href="#reviews">
+          <span class="pc-sweep" aria-hidden="true"></span>
+          <span class="pc-stack" aria-hidden="true">{proof.map((p) => <Photo src={p} alt="" sizes="84px" />)}</span>
+          {rating ? (
+            <span class="pc-txt">
+              <span class="pc-k">Rated on Google</span>
+              <span class="pc-score"><b data-count={rating.value.toFixed(1)} data-dec="1">{rating.value.toFixed(1)}</b><span class="stars" aria-hidden="true">★★★★★</span></span>
+              <span class="pc-s">{rating.count} reviews · real jobs, real photos</span>
+            </span>
+          ) : (
+            <span class="pc-txt"><span class="pc-k">Family-owned in Venice</span><span class="pc-s">Real jobs, real photos. Read our Google reviews</span></span>
+          )}
+        </a>
       </div>
     </div>
-    <Waterline tone="light" class="hero-water" />
   </section>
 
-  <!-- CAROUSEL: work first, then the family -->
-  <section class="section tone-deep strip-sec" id="work" aria-labelledby="work-h" data-amb>
+  <!-- WORK CAROUSEL on light brushed aluminium, label-maker captions -->
+  <section class="band alu lt" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="sec-head sec-head--row">
-        <div>
-          <p class="eyebrow eyebrow--dark"><span class="fin-dot" aria-hidden="true"></span>Our work</p>
-          <h2 id="work-h">Real jobs, real photos, <em>one family</em></h2>
-        </div>
-        <p class="sec-sub">Every photo here is our own: panels, meters, lighting, and the family who runs the business.</p>
-      </div>
-      <Carousel items={d.gallery} />
-    </div>
-  </section>
-
-  <!-- QUOTE FORM -->
-  <section class="section tone-white quote-sec" id="quote" aria-labelledby="quote-h">
-    <div class="wrap quote-grid">
-      <div class="quote-copy">
-        <p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>Request a quote</p>
-        <h2 id="quote-h">Tell us what's going on. <em>We'll call you back.</em></h2>
-        <p>Two boxes to start: your name and number. Add the rest if you like. It reaches us directly, not a call center.</p>
-        <ul class="ticks">
-          <li><Icon name="check" size={18} /><span>Panels, meters, generators, EV chargers, lighting and repairs</span></li>
-          <li><Icon name="check" size={18} /><span>Homes and businesses from Bradenton to Punta Gorda</span></li>
-          <li><Icon name="check" size={18} /><span>Rather pick a time yourself? <a href={site.booking.jobberUrl} rel="noopener" data-book="quote">Use our online scheduling form</a></span></li>
-        </ul>
-        <p class="quote-call">Faster by phone: <a href={tel} data-cta="quote_side" class="nowrap">{site.business.phone}</a> <span>· {hoursText}</span></p>
-      </div>
-      <div class="form-card">
-        <QuoteForm id="qf" />
+      <div class="sec-head sec-head--split">
+        <div data-reveal><p class="tape">Recent work</p><h2 id="work-h">Clean panels. Finished fixtures. <span class="thin">Real jobs.</span></h2></div>
+        <p class="sec-aside" data-reveal>Every photo here is our own: panels, meters, lighting, and the family who runs the business.</p>
       </div>
     </div>
+    <Carousel items={d.gallery} />
   </section>
 
-  <Reviews tone="sand" />
+  <!-- QUOTE FORM in a steel enclosure -->
+  <QuoteSection formId="qf" where="home">
+    <ul class="ticks">
+      <li>Panels, meters, generator hookups, EV chargers, lighting and repairs</li>
+      <li>Homes and businesses from Bradenton to Punta Gorda</li>
+    </ul>
+  </QuoteSection>
 
-  <!-- SERVICES -->
-  <section class="section tone-white" id="services" aria-labelledby="svc-h">
+  <!-- REVIEWS as machined plates (a swipe row on phones) -->
+  <Reviews where="home" quote="#quote" />
+
+  <!-- SERVICES as circuits (a swipe row on phones) -->
+  <section class="band dk" id="services" aria-labelledby="svc-h">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>What we do</p>
-        <h2 id="svc-h">Built around the <em>panel</em>, and everything it feeds</h2>
-        <p class="sec-sub">Most of our calls start with the same question: can my panel handle it? So that's where we start too.</p>
+      <div class="sec-head sec-head--split">
+        <div data-reveal><p class="tape">Circuits we run</p><h2 id="svc-h">Built around the panel. <span class="thin">One family on every circuit.</span></h2></div>
+        <p class="sec-aside" data-reveal>Most of our calls start with the same question: can my panel handle it? So that's where we start too.</p>
       </div>
-      <div class="svc-grid">
-        {focus.map((s, i) => (
-          <a class:list={['svc-card', 'card-lift', i === 0 && 'svc-card--lead']} href={`/services/${s.id}`}>
-            <span class="glare" aria-hidden="true"></span>
-            <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="svc-ic"><Icon name={SERVICE_ICON[s.data.diagram]} size={30} /></span>
-            <h3>{s.data.navLabel ?? s.data.name}</h3>
-            <p>{s.data.summary}</p>
-            <span class="card-link">See {(s.data.navLabel ?? s.data.name).toLowerCase()} <Icon name="arrow" size={16} /></span>
-          </a>
-        ))}
-      </div>
-      {other.length > 0 && (
-        <div class="svc-more">
-          {other.map((s) => (
-            <a class="svc-line" href={`/services/${s.id}`}><Icon name={SERVICE_ICON[s.data.diagram]} size={24} /><span><b>{s.data.navLabel ?? s.data.name}</b> {s.data.summary}</span><Icon name="arrow" size={18} /></a>
-          ))}
-        </div>
-      )}
-      <CtaRow where="services" />
+      <Circuits />
+      <CtaRow where="services" quote="#quote" />
     </div>
   </section>
 
-  <!-- SIGNATURE: how power reaches your home -->
-  <section class="section tone-deep power-sec" id="how-power-works" aria-labelledby="pp-h" data-amb>
-    <Waterline tone="dark" class="sec-water" />
+  <!-- SIGNATURE: how power reaches your home. The wires draw in once as it arrives, then the panel lights -->
+  <section class="band alu lt" id="how-power-works" aria-labelledby="pp-h">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow eyebrow--dark"><span class="fin-dot" aria-hidden="true"></span>How power reaches your home</p>
-        <h2 id="pp-h">From FPL's line to your <em>light switch</em></h2>
-        <p class="sec-sub">Six stops, one path. Tap any stop to see what we do there.</p>
+      <div class="sec-head sec-head--split">
+        <div data-reveal><p class="tape">How power reaches your home</p><h2 id="pp-h">Everything runs <span class="thin">through the panel.</span></h2></div>
+        <p class="sec-aside" data-reveal>Chargers, generators and new circuits all land in the same box. That's why we look at the panel first and tell you plainly what it can take.</p>
       </div>
       <PowerPath />
+      <CtaRow where="power_path" tone="light" quote="#quote" />
     </div>
   </section>
 
-  <!-- THE FAMILY -->
-  <section class="section tone-sand family-sec" id="family" aria-labelledby="fam-h">
-    <div class="wrap fam-grid">
-      <div class="fam-photos">
-        <div class="fam-main card-lift"><Photo src="/images/family/family-holding-hands-waterfront.jpg" alt="The Fins Electric family walking hand in hand toward the water, seen from behind" sizes="(max-width: 760px) 92vw, 560px" /></div>
-        <div class="fam-small card-lift"><Photo src="/images/family/family-at-the-panel-wall.jpg" alt="The owner with his wife and their two young children beside a breaker panel on a garage wall" sizes="(max-width: 760px) 50vw, 280px" /></div>
-      </div>
-      <div class="fam-copy">
-        <p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>Family-owned in Venice</p>
-        <h2 id="fam-h">The name on the van is <em>the family</em> that shows up</h2>
+  <!-- FAMILY: full-bleed, full-colour -->
+  <section class="family" id="family" aria-labelledby="fam-h">
+    <div class="family-bg"><Photo src="/images/family/family-holding-hands-waterfront.jpg" alt="The Fins Electric family, parents and two young children, walking hand in hand toward the water" sizes="100vw" /></div>
+    <div class="family-in">
+      <div class="family-card" data-stagger>
+        <p class="tape tape--dark">Family-owned in Venice</p>
+        <h2 id="fam-h">The name on the van <span class="thin">is the family in this picture.</span></h2>
         <p>Fins Electric is a family business from Venice. When you call, you deal directly with the owner: the person who looks at your panel, explains your options and is there on the job.</p>
-        <p>That's what our Google reviewers keep mentioning: on time, clean, friendly, and clear about the choices and what each one costs. We'd like to keep it that way.</p>
-        <a class="text-link" href="/about">Meet the family behind Fins <Icon name="arrow" size={16} /></a>
-        <CtaRow where="family" booking />
+        <p>That's what our Google reviewers keep mentioning: on time, clean, friendly, and clear about the choices and what each one costs.</p>
+        <a class="textlink" href="/about">Meet the family behind Fins →</a>
+        <p class="fin-note"><FinMark size={34} waves={false} /> Why a fin? Venice is the Shark Tooth Capital of the World.</p>
       </div>
     </div>
   </section>
 
   <!-- AREAS -->
-  <section class="section tone-white areas-sec" id="areas" aria-labelledby="areas-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>Where we work</p>
-        <h2 id="areas-h">Venice out to <em>ten towns</em> along the Gulf</h2>
-        <p class="sec-sub">Each town has its own homes and its own quirks: barrier-island salt air, canal-front docks, 1970s panels, brand-new HOA builds.</p>
+  <section class="band alu lt" id="areas" aria-labelledby="areas-h">
+    <div class="wrap areas">
+      <div class="sec-head" data-reveal>
+        <p class="tape">Where we work</p>
+        <h2 id="areas-h">Based in Venice. <span class="thin">Out across three counties.</span></h2>
+        <p class="muted">{site.business.regionLabel}, plus {site.business.alsoServing.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Pick your town to see what we see there most.</p>
       </div>
-      <ul class="town-grid">
+      <ul class="towns" data-stagger>
         {locations.map((l) => (
-          <li><a class="town" href={`/locations/${l.id}`}><Icon name="pin" size={18} /><span><b>{l.data.name}</b><small>{l.data.county}</small></span><Icon name="arrow" size={16} /></a></li>
+          <li class:list={[l.id === 'venice' && 'home']}><a href={`/locations/${l.id}`}>{l.data.name}{l.id === 'venice' && <small>Home base</small>}</a></li>
         ))}
       </ul>
     </div>
+    <div class="wrap"><CtaRow where="areas" tone="light" quote="#quote" /></div>
   </section>
 
   <!-- FAQ -->
-  <section class="section tone-foam" id="questions" aria-labelledby="faq-h">
-    <div class="wrap wrap-narrow">
-      <Faq faqs={d.faqs} heading="Questions we hear a lot" />
-      <CtaRow where="faq" booking />
+  <section class="band dk" id="questions" aria-label="Questions">
+    <div class="wrap">
+      <Faq faqs={d.faqs} heading="Straight *answers.*" />
+      <CtaRow where="faq" booking note />
     </div>
   </section>
 </Base>

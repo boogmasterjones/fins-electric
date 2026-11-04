@@ -1,33 +1,30 @@
 ---
-// Inner-page hero: breadcrumb, kicker, the one H1, the summary and the Call + secondary row; the right side takes a
-// real photo, the power-path drawing (pages without job photos yet) or nothing.
+// Inner-page hero on brushed graphite with the ambient glint: breadcrumb, a label-maker kicker, the one H1, the summary
+// and the big Call + secondary pair. The right side takes a real photo (full colour), a slotted card or nothing.
 import CtaRow from './CtaRow.astro';
-import FinMark from './FinMark.astro';
-import Livery from './Livery.astro';
 import Photo from './Photo.astro';
-import Waterline from './Waterline.astro';
 import { emHtml } from '../lib/text';
-interface Props { heading: string; kicker?: string; lede?: string; crumbs?: { name: string; path: string }[]; photo?: { src: string; alt: string }; where: string; booking?: boolean; cta?: boolean; compact?: boolean }
-const { heading, kicker, lede, crumbs = [], photo, where, booking = true, cta = true, compact = false } = Astro.props;
+interface Props { heading: string; kicker?: string; lede?: string; crumbs?: { name: string; path: string }[]; photo?: { src: string; alt: string; position?: string }; where: string; booking?: boolean; cta?: boolean; compact?: boolean; quote?: string; phonePhoto?: boolean }
+const { heading, kicker, lede, crumbs = [], photo, where, booking = false, cta = true, compact = false, quote, phonePhoto = true } = Astro.props;
 const hasSide = Boolean(photo) || Astro.slots.has('side');
 ---
-<section class:list={['hero', 'page-hero', hasSide && 'page-hero--side', compact && 'page-hero--compact']} aria-labelledby="page-h">
-  <Livery class="livery--soft" />
-  <div class="wrap page-hero-grid">
-    <div class="page-hero-copy">
+<section class:list={['hero', 'page-hero', hasSide && 'page-hero--side', compact && 'page-hero--compact']} aria-labelledby="page-h" data-hero>
+  <div class="sheen" data-amb aria-hidden="true"></div>
+  <div class:list={['wrap', hasSide && 'hero-grid']}>
+    <div class="hero-copy">
       {crumbs.length > 0 && (
         <nav class="crumbs" aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => (<li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>))}</ol></nav>
       )}
-      {kicker && <p class="chip chip-kicker"><FinMark size={20} waves={false} />{kicker}</p>}
+      {kicker && <p class="tape tape--dark">{kicker}</p>}
       <h1 id="page-h" set:html={emHtml(heading)} />
       {lede && <p class="lede">{lede}</p>}
-      {cta && <CtaRow where={where} booking={booking} />}
+      {cta && <CtaRow where={where} booking={booking} quote={quote} xl />}
+      <slot name="after" />
     </div>
     {hasSide && (
-      <div class="page-hero-side">
-        {photo ? <div class="hero-frame card-lift"><Photo src={photo.src} alt={photo.alt} sizes="(max-width: 760px) 92vw, 520px" eager /><span class="glare" aria-hidden="true"></span></div> : <slot name="side" />}
+      <div class:list={['hero-side', !phonePhoto && 'hero-side--desk']}>
+        {photo ? <figure class="hero-photo"><Photo src={photo.src} alt={photo.alt} sizes="(max-width: 960px) 92vw, 560px" eager skip={phonePhoto ? undefined : 'phone'} style={photo.position ? `object-position:${photo.position}` : undefined} /></figure> : <slot name="side" />}
       </div>
     )}
   </div>
-  <Waterline tone="light" class="hero-water" />
 </section>

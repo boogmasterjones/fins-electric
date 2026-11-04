@@ -1,13 +1,15 @@
-/* Fins Electric: one small script for every page. No libraries.
-   Motion always plays (owner decision 2026-10-26); loops pause off screen and in background tabs (SITE_RULES 7.3). */
+/* Fins Electric ("Breaker Room"): one small script for every page. No libraries.
+   Motion always plays (owner decision 2026-10-26); loops pause off screen and in background tabs (SITE_RULES 7.3).
+   Nothing above the first screen is ever hidden for an entrance, so the headline and hero photo paint at once. */
 (function () {
   "use strict";
   var d = document, w = window;
   var $ = function (s, c) { return (c || d).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
-  var phoneMQ = w.matchMedia("(max-width: 760px)");
+  var phoneMQ = w.matchMedia("(max-width: 860px)");
   var fine = w.matchMedia("(hover: hover) and (pointer: fine)");
   var IO = "IntersectionObserver" in w;
+  var SHOT = /[?&]shot\b/.test(location.search); // screenshots: everything in its finished state
   var gtagEvent = function (name, params) { if (typeof w.gtag === "function") w.gtag("event", name, params); };
   var pageLabel = location.pathname.replace(/\W+/g, "_").replace(/^_+|_+$/g, "") || "home";
 
@@ -38,21 +40,13 @@
     if (d.body.classList.contains("menu-open")) { setMenu(false); if (menuBtn) menuBtn.focus(); }
   });
 
-  /* ---------- header: compact once scrolled, tucks away on phones while scrolling down; the phone call bar ---------- */
-  var head = $("[data-head]"), bar = $("[data-callbar]");
-  var heroEl = $(".hero");
-  var formOnScreen = false, lastY = w.scrollY, ticking = false;
+  /* ---------- the phone call bar: shows once the hero (and its own Call button) has scrolled away, hides over a form ---------- */
+  var bar = $("[data-callbar]"), heroEl = $("[data-hero]") || $(".hero");
+  var formOnScreen = false, ticking = false;
   var onScroll = function () {
     ticking = false;
-    var y = w.scrollY, heroEnd = heroEl ? heroEl.offsetTop + heroEl.offsetHeight : 500;
-    if (head) {
-      var stuck = y > 8;
-      head.classList.toggle("stuck", stuck);
-      head.classList.toggle("hide", y > heroEnd && phoneMQ.matches && y > lastY + 2 && !d.body.classList.contains("menu-open"));
-      if (y < lastY - 2) head.classList.remove("hide");
-    }
-    if (bar) bar.classList.toggle("on", y > heroEnd - 80 && !formOnScreen);
-    lastY = y;
+    var heroEnd = heroEl ? heroEl.getBoundingClientRect().bottom : 400;
+    if (bar) bar.classList.toggle("on", heroEnd < 80 && !formOnScreen);
   };
   w.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   if (IO) {
@@ -63,60 +57,76 @@
     });
     $$(".quote-form, .foot-cta").forEach(function (f) { formIO.observe(f); });
   }
-  onScroll();
+  requestAnimationFrame(onScroll);
 
-  /* ---------- scroll-in reveals (only below the first screen, so nothing above the fold ever hides) ---------- */
-  if (IO && !/[?&]shot\b/.test(location.search)) {
+  /* ---------- quick, early reveals (400-600 ms) for what is below the first screen; children of [data-stagger] step in ---------- */
+  var vh = w.innerHeight;
+  var revealEls = [];
+  $$("[data-reveal]").forEach(function (el) { revealEls.push(el); });
+  $$("[data-stagger]").forEach(function (p) { Array.prototype.forEach.call(p.children, function (c, i) { c.style.setProperty("--i", String(Math.min(i, 6))); revealEls.push(c); }); });
+  $$(".sec-head").forEach(function (el) { if (revealEls.indexOf(el) < 0 && !el.querySelector("[data-reveal]")) revealEls.push(el); });
+  if (IO && !SHOT) requestAnimationFrame(function () {
     var rvIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
-    var vh = w.innerHeight;
-    $$(".sec-head, .svc-card, .rcard, .town, .hl, .g-item, .way, .faq-item, .fam-photos, .svc-line, .post-card").forEach(function (el) {
-      if (el.getBoundingClientRect().top < vh * 0.95) return;
-      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      el.style.setProperty("--i", String(Math.min(sibs, 5)));
+    revealEls.forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh * 0.95) return; // on screen at load: leave it shown
       el.classList.add("rv");
       rvIO.observe(el);
     });
+  });
+
+  /* ---------- count-ups (the Google rating), once, when they arrive ---------- */
+  var count = function (el) {
+    var to = parseFloat(el.getAttribute("data-count")), dec = Number(el.getAttribute("data-dec") || 0), t0 = performance.now(), dur = 1100, from = Math.max(0, to - 1.5);
+    var step = function (t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = (from + (to - from) * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (IO && !SHOT) {
+    var cIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cIO.unobserve(e.target); count(e.target); } }); }, { threshold: 0.6 });
+    $$("[data-count]").forEach(function (el) { if (!isNaN(parseFloat(el.getAttribute("data-count")))) cIO.observe(el); });
   }
 
-  /* ---------- the waterline and other loops pause when off screen ---------- */
+  /* ---------- AMBIENT: the glint across the brushed metal pauses off screen and in background tabs ---------- */
+  var amb = $$("[data-amb]");
   if (IO) {
-    var ambIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("paused", !e.isIntersecting); }); });
-    $$(".waterline").forEach(function (el) { ambIO.observe(el); });
+    var ambIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._vis = e.isIntersecting; e.target.classList.toggle("paused", !e.isIntersecting || d.hidden); }); });
+    amb.forEach(function (el) { ambIO.observe(el); });
   }
-  d.addEventListener("visibilitychange", function () { $$(".waterline").forEach(function (el) { el.classList.toggle("paused", d.hidden); }); });
+  d.addEventListener("visibilitychange", function () { amb.forEach(function (el) { el.classList.toggle("paused", d.hidden || el._vis === false); }); });
 
   /* ---------- SIGNATURE: the power path draws once when it comes into view ---------- */
   $$("[data-pp].pp-anim").forEach(function (pp) {
-    if (!IO || /[?&]shot\b/.test(location.search)) return; // finished drawing stays as is
+    if (!IO || SHOT) return; // the finished drawing stays as is
     var r = pp.getBoundingClientRect();
     var inHero = !!pp.closest(".hero");
     if (!inHero && r.top < w.innerHeight * 0.85) return; // already on screen at load: leave it drawn
     pp.classList.add("armed");
     var go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { pp.classList.add("play"); }); }); };
-    if (inHero) { setTimeout(go, 500); return; }
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 150); } }, { threshold: 0.5 });
-    io.observe(pp.querySelector('.pp-svg') || pp);
+    if (inHero) { setTimeout(go, 400); return; }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 100); } }, { threshold: 0.45 });
+    io.observe(pp.querySelector(".pp-svg") || pp);
   });
 
-  /* ---------- photo filmstrip: arrows, keys, swipe/drag, gentle autoplay with Pause ---------- */
+  /* ---------- accordions that start open on desktop start closed on phones ---------- */
+  if (phoneMQ.matches) $$("details[data-closed-phone]").forEach(function (el) { el.removeAttribute("open"); });
+
+  /* ---------- photo carousel: arrows, keys, swipe/drag, gentle autoplay with Pause ---------- */
   $$("[data-strip]").forEach(function (strip) {
-    var track = $("[data-track]", strip), shots = $$(".shot", track);
-    var count = $("[data-count]", strip), fill = $("[data-bar]", strip), pb = $("[data-pause]", strip);
+    var track = $("[data-track]", strip), shots = Array.prototype.slice.call(track.children);
+    var counter = $("[data-count]", strip), pb = $("[data-pause]", strip);
     var n = shots.length, cur = 0, paused = false, hover = false, visible = false, gliding = 0;
     var period = Number(strip.getAttribute("data-autoplay")) || 0;
     if (!n) return;
-    var setCur = function (k) {
-      cur = (k + n) % n;
-      shots.forEach(function (f, i) { f.classList.toggle("cur", i === cur); });
-      if (count) count.innerHTML = String(cur + 1).padStart(2, "0") + "<span>/ " + n + "</span>";
-      if (fill) fill.style.transform = "scaleX(" + (cur + 1) / n + ")";
-    };
+    var pad = function (k) { return (k < 10 ? "0" : "") + k; };
+    var setCur = function (k) { cur = (k + n) % n; if (counter) counter.innerHTML = pad(cur + 1) + "<span> / " + pad(n) + "</span>"; };
+    var left = function (i) { return shots[i].offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || "0"); };
+    var atEnd = function () { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 8; };
     var go = function (k) {
+      if (k >= n || (k > cur && atEnd())) k = 0;
       setCur(k);
       gliding = Date.now();
-      track.scrollTo({ left: shots[cur].offsetLeft - track.offsetLeft, behavior: "smooth" });
+      track.scrollTo({ left: left(cur), behavior: "smooth" });
     };
     $("[data-prev]", strip).addEventListener("click", function () { go(cur - 1); });
     $("[data-next]", strip).addEventListener("click", function () { go(cur + 1); });
@@ -130,7 +140,7 @@
       st = setTimeout(function () {
         if (Date.now() - gliding < 900) return;
         var x = track.scrollLeft, best = 0, bd = 1e9;
-        shots.forEach(function (f, i) { var dd = Math.abs(f.offsetLeft - track.offsetLeft - x); if (dd < bd) { bd = dd; best = i; } });
+        shots.forEach(function (_f, i) { var dd = Math.abs(left(i) - x); if (dd < bd) { bd = dd; best = i; } });
         setCur(best);
       }, 140);
     }, { passive: true });
@@ -144,22 +154,26 @@
     ["pointerenter", "focusin", "touchstart"].forEach(function (ev) { strip.addEventListener(ev, function () { hover = true; }, { passive: true }); });
     ["pointerleave", "focusout"].forEach(function (ev) { strip.addEventListener(ev, function () { hover = false; }); });
     strip.addEventListener("touchend", function () { setTimeout(function () { hover = false; }, 4000); }, { passive: true });
-    if (IO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(strip);
+    if (IO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(strip);
     setCur(0);
-    if (period) setInterval(function () { if (!paused && !hover && visible && !d.hidden) go(cur + 1); }, period);
+    if (period && !SHOT) setInterval(function () { if (!paused && !hover && visible && !d.hidden) go(cur + 1); }, period);
   });
 
-  /* ---------- a soft glare that follows the pointer on cards (desktop) ---------- */
+  /* ---------- light glare and a small tilt on cards that follow the pointer (mouse only) ---------- */
   if (fine.matches) {
-    d.addEventListener("pointermove", function (e) {
-      var c = e.target.closest && e.target.closest(".card-lift"); if (!c) return;
-      var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
-    }, { passive: true });
+    $$("[data-glare]").forEach(function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        c.style.setProperty("--rx", ((y - 0.5) * -3).toFixed(2) + "deg"); c.style.setProperty("--ry", ((x - 0.5) * 3).toFixed(2) + "deg");
+      });
+      c.addEventListener("pointerleave", function () { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); });
+    });
   }
 
   /* ---------- phones: the footer's link lists open as accordions ---------- */
-  $$(".foot-tog").forEach(function (b) {
-    b.addEventListener("click", function () { var nav = b.closest(".foot-acc"), open = nav.classList.toggle("open"); b.setAttribute("aria-expanded", String(open)); });
+  $$(".ftr-tog").forEach(function (b) {
+    b.addEventListener("click", function () { var nav = b.closest(".ftr-acc"), open = nav.classList.toggle("open"); b.setAttribute("aria-expanded", String(open)); });
   });
 
   /* ---------- GA4: every phone link fires call_click with the page and its placement (SITE_RULES 2.7, 6.3);

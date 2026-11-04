@@ -1,6 +1,6 @@
 ---
 // Standard pages from content/pages/*.md (not the homepage): about, reviews, contact, privacy, terms, thank-you.
-// Each picks a layout in its front matter; the Markdown body is the page's own copy.
+// Each picks a layout in its front matter; the Markdown body is the page's own copy. Design A throughout.
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CtaRow from '../components/CtaRow.astro';
@@ -8,7 +8,7 @@ import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
-import QuoteForm from '../components/QuoteForm.astro';
+import QuoteSection from '../components/QuoteSection.astro';
 import Reviews from '../components/Reviews.astro';
 import { getLocations, getPages } from '../lib/content';
 import { breadcrumbSchema, faqSchema } from '../lib/schema';
@@ -25,43 +25,45 @@ const d = page.data;
 const { Content } = await render(page);
 const crumbs = [{ name: 'Home', path: '/' }, { name: d.title.split(' | ')[0] || plain(d.heading), path: d.path }];
 const jsonLd = d.noindex ? [] : [breadcrumbSchema(crumbs), ...(d.faqs.length ? [faqSchema(d.faqs)] : [])];
-const photo = d.image && d.layout === 'about' ? { src: d.image, alt: d.imageAlt! } : undefined;
-const locations = d.layout === 'contact' ? await getLocations() : [];
 const legal = d.layout === 'legal';
+// Every page but the legal ones gets a real photo beside its heading.
+const SIDE: Record<string, { src: string; alt: string; position?: string }> = {
+  reviews: { src: '/images/work/ring-pendant-staircase.jpg', alt: 'Stacked LED ring pendant above a staircase, with the electrician at the railing', position: '60% 40%' },
+  contact: { src: '/images/team/owner-at-open-van-tall.jpg', alt: 'The owner standing at the open back of the Fins Electric van, shelves of parts and tools behind him', position: '50% 30%' },
+  thanks: { src: '/images/family/father-and-son-waterfront.jpg', alt: 'Father in a Fins Electric shirt watching his young son climb the rocks by the water', position: '50% 40%' },
+};
+const photo = d.layout === 'about' && d.image ? { src: d.image, alt: d.imageAlt!, position: '50% 45%' } : SIDE[d.layout];
+const locations = d.layout === 'contact' ? await getLocations() : [];
 ---
-<Base title={d.title} description={d.description} image={d.image} noindex={d.noindex} jsonLd={jsonLd} bodyClass={`page-${d.layout}`}>
-  <PageHero heading={d.heading} kicker={d.kicker} lede={d.intro} crumbs={d.noindex ? [] : crumbs} photo={photo} where={`${d.layout}_hero`} cta={!legal} compact={legal} />
+<Base title={d.title} description={d.description} image={d.image ?? photo?.src} imageAlt={d.imageAlt ?? photo?.alt} noindex={d.noindex} jsonLd={jsonLd} bodyClass={`page-${d.layout}`}>
+  <PageHero heading={d.heading} kicker={d.kicker} lede={d.intro} crumbs={d.noindex ? [] : crumbs} photo={legal ? undefined : photo} where={`${d.layout}_hero`} cta={!legal} compact={legal} booking={d.layout === 'thanks'} quote={d.layout === 'contact' ? '#quote' : undefined} phonePhoto={d.layout !== 'contact'} />
 
   {d.layout === 'contact' && (
-    <section class="section tone-white" aria-label="Ways to reach us">
-      <div class="wrap">
-        <div class="ways">
-          <a class="way card-lift" href={tel} data-cta="contact_way"><span class="glare" aria-hidden="true"></span><Icon name="phone" size={30} /><b>Call</b><span class="nowrap way-big">{site.business.phone}</span><small>{hoursText}</small></a>
-          <a class="way card-lift" href={site.booking.jobberUrl} rel="noopener" data-book="contact_way"><span class="glare" aria-hidden="true"></span><Icon name="calendar" size={30} /><b>{site.booking.label}</b><span class="way-big">Book online</span><small>Pick the service and a time that suits you</small></a>
-          <a class="way card-lift" href="#quote"><span class="glare" aria-hidden="true"></span><Icon name="chat" size={30} /><b>Request a quote</b><span class="way-big">Quick form</span><small>Name and number to start; we call you back</small></a>
+    <>
+      <QuoteSection formId="cf" where="contact" heading="Send us the short version. *We'll call you back.*" intro="">
+        <div class="prose-dk"><Content /></div>
+      </QuoteSection>
+      <section class="band alu lt" aria-labelledby="ways-h">
+        <div class="wrap">
+          <div class="sec-head" data-reveal><p class="tape">Three ways</p><h2 id="ways-h">Call, book online <span class="thin">or send a request.</span></h2></div>
+          <div class="ways" data-stagger>
+            <a class="way" href={tel} data-cta="contact_way" data-glare><Icon name="phone" size={30} /><b>Call</b><span class="nowrap way-big">{site.business.phone}</span><small>{hoursText}</small></a>
+            <a class="way" href={site.booking.jobberUrl} rel="noopener" data-book="contact_way" data-glare><Icon name="calendar" size={30} /><b>{site.booking.label}</b><span class="way-big">Book online</span><small>Pick the service and a time that suits you</small></a>
+            <a class="way" href="#quote" data-glare><Icon name="chat" size={30} /><b>{site.cta.label}</b><span class="way-big">Quick form</span><small>Name and number to start; we call you back</small></a>
+          </div>
+          <p class="also">Areas we cover: {locations.map((l, i) => <>{i > 0 && ', '}<a href={`/locations/${l.id}`}>{l.data.name}</a></>)}.</p>
         </div>
-      </div>
-    </section>
-    <section class="section tone-sand quote-sec" id="quote" aria-labelledby="quote-h">
-      <div class="wrap quote-grid">
-        <div class="quote-copy">
-          <p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>Request a quote</p>
-          <h2 id="quote-h">Send us the <em>short version</em></h2>
-          <div class="prose prose--tight"><Content /></div>
-          <p class="quote-call">Areas: {locations.map((l, i) => <>{i > 0 && ', '}<a href={`/locations/${l.id}`}>{l.data.name}</a></>)}.</p>
-        </div>
-        <div class="form-card"><QuoteForm id="cf" /></div>
-      </div>
-    </section>
+      </section>
+    </>
   )}
 
   {d.layout === 'reviews' && (
     <>
-      <Reviews tone="white" heading="In our customers' *own words*" />
-      <section class="section tone-sand" aria-labelledby="leave-h">
-        <div class="wrap wrap-narrow">
+      <Reviews heading="In our customers' *own words.*" where="reviews_page" cta={false} />
+      <section class="band paper lt" aria-label="Leave a review">
+        <div class="wrap-narrow">
           <div class="prose"><Content /></div>
-          <CtaRow where="reviews_page" booking />
+          <CtaRow where="reviews_page" tone="light" booking note />
         </div>
       </section>
     </>
@@ -69,32 +71,32 @@ const legal = d.layout === 'legal';
 
   {d.layout === 'about' && (
     <>
-      <section class="section tone-white body-sec">
-        <div class="wrap wrap-narrow"><article class="prose"><Content /></article></div>
+      <section class="band paper lt" aria-label="Our story">
+        <div class="wrap-narrow"><article class="prose"><Content /></article></div>
       </section>
       {d.gallery.length > 0 && (
-        <section class="section tone-sand" id="photos" aria-labelledby="fam-gal-h">
+        <section class="band dk" id="photos" aria-labelledby="fam-gal-h">
           <div class="wrap">
-            <div class="sec-head"><p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>Family album</p><h2 id="fam-gal-h">On the job and <em>off the clock</em></h2></div>
-            <div class="gallery gallery--mosaic">{d.gallery.map((g) => (<figure class="g-item card-lift"><Photo src={g.photo} alt={g.alt} sizes="(max-width: 760px) 92vw, 420px" />{g.caption && <figcaption>{g.caption}</figcaption>}</figure>))}</div>
-            <CtaRow where="about_gallery" booking />
+            <div class="sec-head" data-reveal><p class="tape">Family album</p><h2 id="fam-gal-h">On the job <span class="thin">and off the clock.</span></h2></div>
+            <div class="gallery gallery--mosaic" data-stagger>{d.gallery.map((g) => (<figure><Photo src={g.photo} alt={g.alt} sizes="(max-width: 860px) 80vw, 390px" />{g.caption && <figcaption class="dymo">{g.caption}</figcaption>}</figure>))}</div>
+            <CtaRow where="about_gallery" booking note />
           </div>
         </section>
       )}
-      <Reviews tone="white" compact />
+      <Reviews compact where="about" />
     </>
   )}
 
   {(legal || d.layout === 'thanks') && (
-    <section class="section tone-white body-sec">
-      <div class="wrap wrap-narrow">
+    <section class="band paper lt" aria-label={legal ? 'Policy' : 'What happens next'}>
+      <div class="wrap-narrow">
         <article class:list={['prose', legal && 'legal']}><Content /></article>
-        {d.layout === 'thanks' && <CtaRow where="thanks" booking />}
+        {d.layout === 'thanks' && <CtaRow where="thanks" tone="light" booking note />}
       </div>
     </section>
   )}
 
   {d.faqs.length > 0 && (
-    <section class="section tone-foam" aria-labelledby="faq-h"><div class="wrap wrap-narrow"><Faq faqs={d.faqs} /><CtaRow where={`${d.layout}_faq`} /></div></section>
+    <section class="band dk" aria-label="Questions"><div class="wrap"><Faq faqs={d.faqs} /><CtaRow where={`${d.layout}_faq`} /></div></section>
   )}
 </Base>

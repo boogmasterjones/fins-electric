@@ -1,39 +1,41 @@
 ---
-// Real Google reviews only, word for word, credited as Google shows the name (SITE_RULES 3.10). The rating line is
-// shown only while data/site.json's Google read is fresh (ratingText). No rating or review structured data (3.2).
+// Real Google reviews only, word for word, credited as Google shows the name (SITE_RULES 3.10), as machined plates on
+// brushed aluminium. The rating card shows only while data/site.json's Google read is fresh (ratingText) and counts up
+// once when it arrives. No rating or review structured data (3.2).
+import CtaRow from './CtaRow.astro';
 import Icon from './Icon.astro';
 import reviews from '../../data/reviews.json';
 import { ratingText, site } from '../lib/site';
-interface Props { heading?: string; id?: string; tone?: 'sand' | 'white' | 'foam'; compact?: boolean }
-const { heading = 'What our *neighbors* say', id = 'reviews', tone = 'sand', compact = false } = Astro.props;
 import { emHtml } from '../lib/text';
+interface Props { heading?: string; id?: string; compact?: boolean; where?: string; quote?: string; cta?: boolean }
+const { heading = 'What Venice says *after we leave.*', id = 'reviews', compact = false, where = 'reviews', quote, cta = true } = Astro.props;
 const rating = ratingText();
+const r = site.business.rating;
+const asOf = r ? new Date(`${r.asOf}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
 const list = compact ? reviews.reviews.slice(0, 3) : reviews.reviews;
+const thin = (h: string) => emHtml(h).replace(/<em>/g, '<span class="thin">').replace(/<\/em>/g, '</span>');
 ---
-<section class:list={['section', `tone-${tone}`, 'reviews']} id={id} aria-labelledby={`${id}-h`}>
+<section class="band alu lt reviews" id={id} aria-labelledby={`${id}-h`}>
   <div class="wrap">
-    <div class="rev-head">
-      <div>
-        <p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>Google reviews</p>
-        <h2 id={`${id}-h`} set:html={emHtml(heading)} />
-      </div>
-      {rating && (
-        <a class="rev-score" href={site.business.googleMapsUrl} rel="noopener" target="_blank">
-          <span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={18} />)}</span>
-          <span><b>{rating}</b><small>Read on {new Date(`${site.business.rating!.asOf}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })} · see them all on Google</small></span>
+    <div class="sec-head sec-head--split">
+      <div data-reveal><p class="tape">Google reviews</p><h2 id={`${id}-h`} set:html={thin(heading)} /></div>
+      {rating && r && (
+        <a class="rating" href={site.business.googleMapsUrl} rel="noopener" target="_blank" data-reveal>
+          <span class="rating-n" data-count={r.value.toFixed(1)} data-dec="1">{r.value.toFixed(1)}</span>
+          <span><span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span><small>{r.count} Google reviews · read {asOf}</small><span class="sr-only">, see them all on Google (opens in a new tab)</span></span>
         </a>
       )}
     </div>
-    <div class="rev-grid">
-      {list.map((r) => (
-        <figure class="rcard card-lift">
-          <span class="glare" aria-hidden="true"></span>
+    <div class="plates" data-stagger>
+      {list.map((rv) => (
+        <figure class="plate" data-glare>
           <span class="stars" role="img" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span>
-          <blockquote><p>{r.text}</p></blockquote>
-          <figcaption><span class="rev-av" aria-hidden="true">{r.name.charAt(0)}</span><span><b>{r.name}</b><small>Google review</small></span></figcaption>
+          <blockquote><p>“{rv.text}”</p></blockquote>
+          <figcaption>{rv.short}<span>Google review</span></figcaption>
         </figure>
       ))}
     </div>
-    <p class="rev-more"><a href={site.business.googleMapsUrl} rel="noopener" target="_blank">Read every review on Google <Icon name="arrow" size={16} /></a></p>
+    <p class="rev-more"><a class="textlink" href={site.business.googleMapsUrl} rel="noopener" target="_blank">Read every review on Google<span class="sr-only"> (opens in a new tab)</span> <Icon name="arrow" size={16} /></a></p>
+    {cta && <CtaRow where={`${where}_reviews`} tone="light" quote={quote} />}
   </div>
 </section>

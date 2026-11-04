@@ -1,16 +1,20 @@
 ---
+// Service page, design A: dark hero with a real photo (or the power path where there are no photos yet), the at-a-glance
+// points, the page's own copy with a sticky call card, how a job goes plus our photos, the power path with this service
+// lit, the quote form, the FAQ, reviews and the other services.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Aside from '../../components/Aside.astro';
 import CtaRow from '../../components/CtaRow.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
 import Photo from '../../components/Photo.astro';
 import PowerPath from '../../components/PowerPath.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
 import Reviews from '../../components/Reviews.astro';
 import { getLocations, getServices } from '../../lib/content';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema';
-import { hoursText, site, tel } from '../../lib/site';
 
 export async function getStaticPaths() {
   const entries = await getServices();
@@ -21,79 +25,81 @@ const { entry, all } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const path = `/services/${entry.id}`;
+const label = d.navLabel ?? d.name;
+// Lower-case the first letter for use mid-sentence, but keep an acronym ("EV chargers") as it is.
+const lower = /^[A-Z]{2}/.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1);
+const ABOUT: Record<string, string> = { panel: 'your panel', service: 'your meter and service', generator: 'your generator plans', ev: 'your EV charger plans', circuits: 'the job' };
+const quoteHeading = `Tell us about ${ABOUT[d.diagram]}. *We'll call you back.*`;
 const cities = (await getLocations()).map((l) => `${l.data.city}, ${l.data.region}`);
-const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: d.navLabel ?? d.name, path }];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: label, path }];
 const jsonLd = [serviceSchema(d.name, d.description, path, cities), breadcrumbSchema(crumbs), ...(d.faqs.length ? [faqSchema(d.faqs)] : [])];
 const related = all.filter((s) => s.id !== entry.id);
 const photoHero = d.heroMode === 'photo' && d.image ? { src: d.image, alt: d.imageAlt! } : undefined;
+const steps = [
+  { t: 'We look first', s: 'At what you have now and what you’re planning to add.' },
+  { t: 'We tell you plainly', s: 'What it can take, what it can’t, your options and what each one costs.' },
+  { t: 'We do the work', s: 'Neat, labelled circuits and a tidy finish.' },
+  { t: 'We test and clean up', s: 'Everything back on, and nothing left behind.' },
+];
 ---
-<Base title={d.title} description={d.description} image={d.image} jsonLd={jsonLd}>
-  <PageHero heading={d.heading} kicker={d.kicker} lede={d.summary} crumbs={crumbs} photo={photoHero} where="service_hero">
-    {!photoHero && <div slot="side" class="diagram-card"><PowerPath focus={d.diagram} legend={false} id="pp-hero" caption="Where it sits in your home's power path" /></div>}
+<Base title={d.title} description={d.description} image={d.image} imageAlt={d.imageAlt} jsonLd={jsonLd}>
+  <PageHero heading={d.heading} kicker={d.kicker} lede={d.summary} crumbs={crumbs} photo={photoHero} where="service_hero" quote="#quote">
+    {!photoHero && <div slot="side" class="diagram-card"><PowerPath focus={d.diagram} legend={false} id="pp-hero" caption="Where it sits in your home's power path" mini /></div>}
   </PageHero>
 
   {d.highlights.length > 0 && (
-    <section class="section section--tight tone-white" aria-label="At a glance">
+    <section class="band band--tight alu lt" aria-labelledby="glance-h">
       <div class="wrap">
-        <ul class="highlights">
-          {d.highlights.map((h, i) => (<li class="hl card-lift"><span class="hl-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><b>{h.title}</b><span>{h.text}</span></li>))}
+        <div class="sec-head" data-reveal><p class="tape">At a glance</p><h2 id="glance-h">{label}, <span class="thin">the short version.</span></h2></div>
+        <ul class="signs" data-stagger>
+          {d.highlights.map((h) => (<li><b>{h.title}</b><span>{h.text}</span></li>))}
         </ul>
       </div>
     </section>
   )}
 
-  <section class="section tone-white body-sec">
+  <QuoteSection formId="sf" where="service" heading={quoteHeading} />
+
+  <section class="band paper lt" aria-label={`About ${lower}`}>
     <div class="wrap post-wrap">
       <article class="prose"><Content /></article>
-      <aside class="aside" aria-label="Talk to us">
-        <div class="aside-card">
-          <p class="aside-k">Talk to the owner</p>
-          <p class="aside-big">Questions about {(d.navLabel ?? d.name).toLowerCase()}?</p>
-          <a class="btn btn-call btn-block" href={tel} data-cta="service_aside"><Icon name="phone" size={20} />Call {site.business.phone}</a>
-          <a class="btn btn-ghost btn-block" href={site.booking.jobberUrl} rel="noopener" data-book="service_aside"><Icon name="calendar" size={20} />{site.booking.label}</a>
-          <p class="aside-note"><Icon name="clock" size={16} />{hoursText}</p>
-        </div>
-      </aside>
+      <Aside kicker="Talk to the owner" heading={`Questions about ${lower}?`} where="service_aside" />
     </div>
   </section>
 
-  {d.heroMode === 'photo' && (
-    <section class="section tone-deep power-sec power-sec--page" aria-labelledby="pp-page-h" data-amb>
+  <section class="band dk" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><p class="tape">How it goes</p><h2 id="steps-h">Four steps. <span class="thin">No surprises.</span></h2></div>
+      <ol class="steps" data-stagger>{steps.map((s) => <li><b>{s.t}</b>{s.s}</li>)}</ol>
+      {d.gallery.length > 0 && (
+        <div class:list={['gallery', d.gallery.length === 1 && 'gallery--one']} data-stagger>
+          {d.gallery.map((g) => (<figure><Photo src={g.photo} alt={g.alt} sizes="(max-width: 860px) 80vw, 390px" />{g.caption && <figcaption class="dymo">{g.caption}</figcaption>}</figure>))}
+        </div>
+      )}
+      <CtaRow where="service_steps" quote="#quote" />
+    </div>
+  </section>
+
+  {photoHero && (
+    <section class="band alu lt" aria-labelledby="pp-page-h">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow eyebrow--dark"><span class="fin-dot" aria-hidden="true"></span>Where this fits</p>
-          <h2 id="pp-page-h">How {(d.navLabel ?? d.name).toLowerCase()} fit your home's <em>power path</em></h2>
+        <div class="sec-head sec-head--split">
+          <div data-reveal><p class="tape">Where it sits</p><h2 id="pp-page-h">How {lower} fit <span class="thin">your home's power path.</span></h2></div>
+          <p class="sec-aside" data-reveal>Every stop links to its page. The lit part is what this page is about.</p>
         </div>
         <PowerPath focus={d.diagram} id="pp-page" />
       </div>
     </section>
   )}
 
-  {d.gallery.length > 0 && (
-    <section class="section tone-sand" aria-labelledby="gal-h">
-      <div class="wrap">
-        <div class="sec-head"><p class="eyebrow"><span class="fin-dot" aria-hidden="true"></span>Our photos</p><h2 id="gal-h">From our own camera roll</h2></div>
-        <div class:list={['gallery', d.gallery.length === 1 && 'gallery--one']}>
-          {d.gallery.map((g) => (<figure class="g-item card-lift"><Photo src={g.photo} alt={g.alt} sizes="(max-width: 760px) 92vw, 380px" />{g.caption && <figcaption>{g.caption}</figcaption>}</figure>))}
-        </div>
-        <CtaRow where="service_gallery" />
-      </div>
-    </section>
-  )}
+  <section class="band paper lt" aria-label="Common questions"><div class="wrap"><Faq faqs={d.faqs} heading={`${label}: *common questions*`} kicker={`${label} questions`} /></div></section>
 
-  <section class="section tone-foam" aria-labelledby="faq-h">
-    <div class="wrap wrap-narrow">
-      <Faq faqs={d.faqs} heading={`${d.navLabel ?? d.name}: common questions`} />
-      {d.gallery.length === 0 && <CtaRow where="service_faq" booking />}
-    </div>
-  </section>
+  <Reviews heading="Neighbors on *working with us.*" id="service-reviews" compact where="service" quote="#quote" />
 
-  <Reviews tone="white" compact heading="Neighbors on *working with us*" id="service-reviews" />
-
-  <section class="section tone-sand related" aria-labelledby="rel-h">
+  <section class="band band--tight dk" aria-labelledby="rel-h">
     <div class="wrap">
-      <h2 id="rel-h" class="h-small">More from Fins Electric</h2>
-      <div class="rel-grid">{related.map((s) => (<a class="svc-line" href={`/services/${s.id}`}><span><b>{s.data.navLabel ?? s.data.name}</b> {s.data.summary}</span><Icon name="arrow" size={18} /></a>))}</div>
+      <div class="sec-head" data-reveal><p class="tape">More circuits</p><h2 id="rel-h">More from <span class="thin">Fins Electric.</span></h2></div>
+      <ul class="ckt-list" data-stagger>{related.map((s) => (<li><a class="ckt-line" href={`/services/${s.id}`}><span><b>{s.data.navLabel ?? s.data.name}</b> {s.data.summary}</span><Icon name="arrow" size={18} /></a></li>))}</ul>
     </div>
   </section>
 </Base>

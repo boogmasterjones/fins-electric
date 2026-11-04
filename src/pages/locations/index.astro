@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaRow from '../../components/CtaRow.astro';
-import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
 import Reviews from '../../components/Reviews.astro';
 import { getLocations } from '../../lib/content';
@@ -11,18 +10,19 @@ import { site } from '../../lib/site';
 const locations = await getLocations();
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/locations' }];
 ---
-<Base title="Service Areas: Venice to Punta Gorda | Fins Electric" description="Fins Electric is a family-owned electrician based in Venice, FL, serving Sarasota, Bradenton, North Port, Englewood, Port Charlotte, Punta Gorda and the keys." jsonLd={[breadcrumbSchema(crumbs)]}>
-  <PageHero heading="Where we *work*" kicker="Service areas" lede={`Based in Venice and working across ${site.business.regionLabel}. Pick your town to see what we see there most.`} crumbs={crumbs} where="areas_hero" />
-  <section class="section tone-white areas-sec">
+<Base title="Service Areas: Venice to Punta Gorda | Fins Electric" description="Fins Electric is a family-owned electrician based in Venice, FL, serving Sarasota, Bradenton, North Port, Englewood, Port Charlotte, Punta Gorda and the keys." image="/images/team/owner-at-open-van-waterfront.jpg" imageAlt="The Fins Electric owner at his open work van on the Venice waterfront" jsonLd={[breadcrumbSchema(crumbs)]}>
+  <PageHero heading="Where we *work*" kicker="Service areas" lede={`Based in Venice and working across ${site.business.regionLabel}. Pick your town to see what we see there most.`} crumbs={crumbs} where="areas_hero" photo={{ src: '/images/team/owner-at-open-van-waterfront.jpg', alt: 'The Fins Electric owner at the open back of his stocked work van, water and docks behind him', position: '50% 45%' }} />
+  <section class="band alu lt" aria-labelledby="towns-h">
     <div class="wrap">
-      <ul class="town-grid town-grid--big">
+      <div class="sec-head" data-reveal><p class="tape">Ten towns</p><h2 id="towns-h">Based in Venice. <span class="thin">Out across three counties.</span></h2></div>
+      <ul class="town-cards" data-stagger>
         {locations.map((l) => (
-          <li><a class="town town--card card-lift" href={`/locations/${l.id}`}><Icon name="pin" size={20} /><span><b>{l.data.name}</b><small>{l.data.county}</small><em>{l.data.summary}</em></span><Icon name="arrow" size={18} /></a></li>
+          <li><a href={`/locations/${l.id}`} data-glare><small>{l.data.county}</small><b>{l.data.name}</b><span>{l.data.summary}</span><em>Electrician in {l.data.name} →</em></a></li>
         ))}
       </ul>
       <p class="also">Also nearby: {site.business.alsoServing.join(', ')}.</p>
-      <CtaRow where="areas_index" booking />
+      <CtaRow where="areas_index" tone="light" booking note />
     </div>
   </section>
-  <Reviews tone="sand" compact />
+  <Reviews compact where="areas_index" />
 </Base>

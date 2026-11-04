@@ -1,10 +1,10 @@
 ---
-import FinMark from './FinMark.astro';
+// The wordmark: the fin from the logo (slate body, white glint, current-blue wave) and FINS / ELECTRIC set like the van.
 import { site } from '../lib/site';
-interface Props { sub?: string }
-const { sub = 'Venice, FL · Family-owned' } = Astro.props;
+interface Props { large?: boolean }
+const { large = false } = Astro.props;
 ---
-<a class="brand" href="/" aria-label={`${site.business.name}, home`}>
-  <FinMark size={44} class="brand-fin" />
-  <span class="brand-text"><span class="brand-name">Fins<span> Electric</span></span><span class="brand-sub">{sub}</span></span>
+<a class:list={['brand', large && 'brand--lg']} href="/" aria-label={`${site.business.name}, home`}>
+  <svg class="fin" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="fin-b" d="M24 72C30 46 52 22 88 14c-10 9-17 21-19 35-1 8 2 13 8 17-6 2-10 5-11 10Z" /><path class="fin-g" d="M40 56c6-14 17-25 31-33-12 4-23 14-31 33Z" /><path class="fin-w" d="M4 78c14-6 26-6 38-1 10 4 22 5 34 1 8-3 14-5 22-4-8 4-14 9-24 11-12 2-22-1-33-5-11-4-23-5-37-2Z" /></svg>
+  <span class="brand-t"><b>FINS</b> <span>ELECTRIC</span></span>
 </a>

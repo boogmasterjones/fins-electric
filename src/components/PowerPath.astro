@@ -1,22 +1,23 @@
 ---
-// SIGNATURE: how power reaches a home, drawn once as the current flows: FPL's line -> meter -> the panel -> the
-// circuits, the EV charger and the generator. It explains the three focus services (the panel sits at the heart of
-// all of them) and every step links to its page. Plays once in view (main.js adds .play); without JS, and once
-// played, the finished drawing is what shows. `focus` lights one part for a service page.
-interface Props { focus?: 'panel' | 'service' | 'generator' | 'ev' | 'circuits' | 'all'; animate?: boolean; legend?: boolean; id?: string; caption?: string }
-const { focus = 'all', animate = true, legend = true, id = 'power-path', caption } = Astro.props;
+// SIGNATURE: how power reaches a home, on a white enamel plate: FPL's line -> meter -> the panel -> the circuits, the EV
+// charger and the generator. The wires draw in once as it arrives, then the breakers light (main.js adds .play); without
+// JS, and once played, the finished drawing is what shows. It explains the three focus services (the panel sits at the
+// heart of all of them) and every stop links to its page. `focus` lights one part for a service page.
+interface Props { focus?: 'panel' | 'service' | 'generator' | 'ev' | 'circuits' | 'all'; animate?: boolean; legend?: boolean; id?: string; caption?: string; mini?: boolean }
+const { focus = 'all', animate = true, legend = true, id = 'power-path', caption, mini = false } = Astro.props;
 const steps = [
-  { n: 1, key: 'service', title: "FPL's line comes in", text: 'The utility owns the line and the meter.', href: '/services/electrical-service-upgrades', link: 'Service & meter upgrades' },
-  { n: 2, key: 'service', title: 'Meter can & mast', text: 'Yours to keep sound; storms and age wear them.', href: '/services/electrical-service-upgrades', link: 'Service & meter upgrades' },
-  { n: 3, key: 'panel', title: 'The panel, the heart of it', text: 'Every circuit, charger and generator runs through it.', href: '/services/electrical-panel-upgrades', link: 'Panel upgrades' },
-  { n: 4, key: 'circuits', title: 'Lights & circuits', text: 'Fixtures, fans, outlets, wiring and repairs.', href: '/services/general-electrical', link: 'Lighting, wiring & repairs' },
+  { n: 1, key: 'service', title: "FPL's line", text: 'The utility owns the line and the meter.', href: '/services/electrical-service-upgrades', link: 'Service upgrades' },
+  { n: 2, key: 'service', title: 'Meter can & mast', text: 'Yours to keep sound; storms and salt air wear them.', href: '/services/electrical-service-upgrades', link: 'Meter & mast work' },
+  { n: 3, key: 'panel', title: 'The panel', text: 'Every circuit, charger and generator runs through it.', href: '/services/electrical-panel-upgrades', link: 'Panel upgrades' },
+  { n: 4, key: 'circuits', title: 'Lights & circuits', text: 'Fixtures, fans, outlets, wiring and repairs.', href: '/services/general-electrical', link: 'Lighting & repairs' },
   { n: 5, key: 'ev', title: 'EV charger', text: 'A dedicated 240-volt circuit, sized to your panel.', href: '/services/ev-charger-installation', link: 'EV chargers' },
-  { n: 6, key: 'generator', title: 'Generator', text: 'Connected safely through a transfer switch or interlock.', href: '/services/generator-installation', link: 'Generators' },
+  { n: 6, key: 'generator', title: 'Generator', text: 'Through a transfer switch or an interlock.', href: '/services/generator-installation', link: 'Generators' },
 ];
+const hot = (key: string) => (focus === 'all' ? key === 'panel' : key === focus);
 ---
-<figure class:list={['pp', animate && 'pp-anim']} id={id} data-focus={focus} data-pp>
+<figure class:list={['pp', animate && 'pp-anim', mini && 'pp--mini']} id={id} data-focus={focus} data-pp>
   <svg class="pp-svg" viewBox="0 0 800 380" role="img" aria-labelledby={`${id}-t`}>
-    <title id={`${id}-t`}>Drawing of how power reaches a home: the utility line, the meter, the electrical panel, then the lights and circuits, an EV charger and a generator.</title>
+    <title id={`${id}-t`}>Drawing of how power reaches a home: the utility line, the meter, the electrical panel, then the lights and circuits, an EV charger and a generator through a transfer switch.</title>
     <path class="pp-house" d="M160 340V158L330 66l170 92v182" />
     <path class="pp-ground" d="M20 340H780" />
     <g class="pp-node n-service">
@@ -52,14 +53,14 @@ const steps = [
     ))}
   </svg>
   {legend && (
-    <ol class="pp-legend">
-      {steps.map((s) => (
-        <li class={`lg-i lg-${s.n}`} data-key={s.key}>
-          <span class="lg-n" aria-hidden="true">{s.n}</span>
-          <span class="lg-t"><b>{s.title}</b> <span class="lg-d">{s.text}</span> <a href={s.href}>{s.link}<span class="sr-only"> (step {s.n})</span></a></span>
-        </li>
-      ))}
-    </ol>
+    <details class="pp-more" open data-closed-phone>
+      <summary>What each stop means</summary>
+      <ol class="pp-legend">
+        {steps.map((s) => (
+          <li class:list={['lg-i', hot(s.key) && 'hot']}><b>{s.n} · {s.title}</b> {s.text} <a href={s.href}>{s.link}<span class="sr-only"> (stop {s.n})</span></a></li>
+        ))}
+      </ol>
+    </details>
   )}
   {caption && <figcaption class="pp-cap">{caption}</figcaption>}
 </figure>

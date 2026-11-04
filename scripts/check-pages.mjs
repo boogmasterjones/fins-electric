@@ -87,8 +87,8 @@ for (const width of WIDTHS) {
       await new Promise(r => setTimeout(r, 400));
       scrollTo({ top: 0, behavior: 'instant' }); await new Promise(r => setTimeout(r, 300));
       const vw = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;
-      const wide = sw > vw ? [...document.querySelectorAll('body *')].filter(el => { const b = el.getBoundingClientRect(); return b.right > vw + 1 && b.width > 0 && getComputedStyle(el).position !== 'fixed' && !el.closest('.strip-track,.waterline,.livery,.nav,.prose table,.callbar'); }).slice(0, 5).map(el => el.tagName.toLowerCase() + '.' + String(el.className).split(' ').join('.') + ' r=' + Math.round(el.getBoundingClientRect().right)) : [];
-      const small = [...document.querySelectorAll('a[href], button, input, summary')].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.height < 24 && !el.closest('.qf-honeypot, .prose, .crumbs, .foot-bottom, .qf-consent, .lg-t, .rev-more, .hero-book, .quote-call, .also'); }).slice(0, 3).map(el => (el.textContent || el.name || '').trim().slice(0, 30) + ' h=' + Math.round(el.getBoundingClientRect().height));
+      const wide = sw > vw ? [...document.querySelectorAll('body *')].filter(el => { const b = el.getBoundingClientRect(); return b.right > vw + 1 && b.width > 0 && getComputedStyle(el).position !== 'fixed' && !el.closest('.car-track,.plates,.ckts,.gallery,.sheen,.nav,.prose table,.callbar'); }).slice(0, 5).map(el => el.tagName.toLowerCase() + '.' + String(el.className).split(' ').join('.') + ' r=' + Math.round(el.getBoundingClientRect().right)) : [];
+      const small = [...document.querySelectorAll('a[href], button, input, summary')].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.height < 24 && !el.closest('.qf-honeypot, .prose, .crumbs, .ftr-legal, .qf-consent, .also'); }).slice(0, 3).map(el => (el.textContent || el.name || '').trim().slice(0, 30) + ' h=' + Math.round(el.getBoundingClientRect().height));
       return { vw, sw, wide, small, title: document.title };
     })()` });
     const v = r.result.value;

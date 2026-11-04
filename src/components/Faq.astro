@@ -1,12 +1,15 @@
 ---
-interface Props { faqs: { question: string; answer: string }[]; heading?: string; id?: string }
-const { faqs, heading = 'Questions we hear', id = 'faq' } = Astro.props;
+// FAQ: heading on the left, native <details> on the right (in the HTML, open without JavaScript; the visible questions
+// match the FAQPage markup word for word). The first answer starts open on desktop and closed on phones.
+import { emHtml } from '../lib/text';
+interface Props { faqs: { question: string; answer: string }[]; heading?: string; kicker?: string; id?: string }
+const { faqs, heading = 'Straight *answers*', kicker = 'Questions', id = 'faq' } = Astro.props;
 ---
 {faqs.length > 0 && (
   <div class="faq" id={id}>
-    <h2 id={`${id}-h`}>{heading}</h2>
-    <div class="faq-list">
-      {faqs.map((f) => (<details class="faq-item"><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+    <div class="faq-head"><p class="tape">{kicker}</p><h2 id={`${id}-h`} class="h-line" data-reveal set:html={emHtml(heading)} /></div>
+    <div class="faq-list" data-stagger>
+      {faqs.map((f, i) => (<details open={i === 0} data-closed-phone={i === 0 ? '' : undefined}><summary>{f.question}</summary><p>{f.answer}</p></details>))}
     </div>
   </div>
 )}

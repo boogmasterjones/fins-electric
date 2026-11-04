@@ -1,41 +1,31 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Circuits from '../../components/Circuits.astro';
 import CtaRow from '../../components/CtaRow.astro';
-import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
 import PowerPath from '../../components/PowerPath.astro';
 import Reviews from '../../components/Reviews.astro';
-import { getServices } from '../../lib/content';
 import { breadcrumbSchema } from '../../lib/schema';
 
-const services = await getServices();
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }];
-const ICON: Record<string, 'panel' | 'meter' | 'generator' | 'ev' | 'bulb'> = { panel: 'panel', service: 'meter', generator: 'generator', ev: 'ev', circuits: 'bulb' };
 ---
-<Base title="Electrical Services in Venice, FL | Fins Electric" description="Panel and service upgrades, generator installation and hookups, EV chargers, lighting, wiring and repairs from a family-owned Venice, FL electrician." jsonLd={[breadcrumbSchema(crumbs)]}>
-  <PageHero heading="Electrical services, from the *panel* out" kicker="Services" lede="Everything we do connects back to your panel. Start with the job you have in mind, or call and we'll help you figure out what it is." crumbs={crumbs} where="services_hero" />
-  <section class="section tone-white">
+<Base title="Electrical Services in Venice, FL | Fins Electric" description="Panel and service upgrades, generator installation and hookups, EV chargers, lighting, wiring and repairs from a family-owned Venice, FL electrician." image="/images/work/open-panel-job.jpg" imageAlt="Open breaker panel with neatly dressed circuit wiring" jsonLd={[breadcrumbSchema(crumbs)]}>
+  <PageHero heading="Electrical services, from the *panel* out" kicker="Services" lede="Everything we do connects back to your panel. Start with the job you have in mind, or call and we'll help you figure out what it is." crumbs={crumbs} where="services_hero" photo={{ src: '/images/work/panel-cover-on.jpg', alt: 'Fins Electric electrician fitting the cover back onto a breaker panel', position: '62% 40%' }} />
+  <section class="band dk" aria-labelledby="all-h">
     <div class="wrap">
-      <div class="svc-grid svc-grid--all">
-        {services.map((s, i) => (
-          <a class="svc-card card-lift" href={`/services/${s.id}`}>
-            <span class="glare" aria-hidden="true"></span>
-            <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="svc-ic"><Icon name={ICON[s.data.diagram]} size={30} /></span>
-            <h2 class="h3like">{s.data.navLabel ?? s.data.name}</h2>
-            <p>{s.data.summary}</p>
-            <span class="card-link">Read more <span class="sr-only">about {s.data.name}</span><Icon name="arrow" size={16} /></span>
-          </a>
-        ))}
+      <div class="sec-head" data-reveal><p class="tape">Circuits we run</p><h2 id="all-h">Five services. <span class="thin">One family on all of them.</span></h2></div>
+      <Circuits headingLevel="h2" />
+    </div>
+  </section>
+  <section class="band alu lt" aria-labelledby="pp-h">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div data-reveal><p class="tape">The big picture</p><h2 id="pp-h">How the pieces <span class="thin">connect.</span></h2></div>
+        <p class="sec-aside" data-reveal>From FPL's line to your light switch, in six stops. Every stop links to its page.</p>
       </div>
-    </div>
-  </section>
-  <section class="section tone-deep power-sec" aria-labelledby="pp-h" data-amb>
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow eyebrow--dark"><span class="fin-dot" aria-hidden="true"></span>The big picture</p><h2 id="pp-h">How the pieces <em>connect</em></h2></div>
       <PowerPath id="pp-services" />
-      <CtaRow where="services_index" tone="dark" booking />
+      <CtaRow where="services_index" tone="light" booking note />
     </div>
   </section>
-  <Reviews tone="sand" compact />
+  <Reviews compact where="services_index" />
 </Base>

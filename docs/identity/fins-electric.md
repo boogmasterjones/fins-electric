@@ -20,7 +20,19 @@ Written 2026-11-03 before the build, from the agency template's `docs/identity/_
 - **The one signature moment:** "How power reaches your home": FPL's line, the meter, the panel (breakers light up), then the circuits, the EV charger and the generator through its transfer switch, drawn once as the current flows (about 3.5 s). It explains the three focus services and why the panel sits at the heart of them; every stop links to its page. Service pages show the same drawing with their own part lit, and it is the hero visual on the generator and EV pages, which have no job photos yet.
 - **Section rhythm:** white hero → deep navy band (work carousel) → white (quote form) → sand (reviews) → white (services) → deep navy (power path) → sand (family) → white (towns) → foam (FAQ) → deep footer with its waterline.
 
-## 3. Registry fields (for `docs/design-registry.json` in the template, entry "fins-electric")
+## 2b. Design A "Breaker Room" (owner's choice, 2026-11-03/04; replaces section 2 for the look)
+The owner picked mockup A of three (fins-mockups c2fb34a) and asked for it on every page, with every photo in full colour.
+- **Concept:** the breaker room. Graphite and brushed steel from the van wrap's slate bands, current blue as the only light. Label-maker tape for kickers and photo captions (system monospace, no extra font download).
+- **Palette:** graphite #0B1016 to #18212B, slate #2C3846, steel #6F93B5, brushed aluminium #E4E8EC bands, current blue #3FA9F5 on dark and #0A62B0 on light.
+- **Hero:** brushed graphite with a slow glint; headline "Trusted electricians in *Southwest Florida.*" (owner's wording) left, the owner at a panel right, and a proof card with three real job photos fanned out and the Google rating (only while the read is under 45 days old).
+- **Cards:** circuits (CKT 01-05) for services, machined plates for reviews, a steel enclosure with screws for the quote form and the call cards; light glare and a 3-degree tilt under the mouse.
+- **Ambient (one):** the glint across the brushed metal of the hero and footer, plus the softly pulsing 24/7 light. Pauses off screen. The hero's Call button alone carries a slow light sweep.
+- **Signature (one):** "How power reaches your home" on a white enamel plate: the wires draw in once, then the breakers light. Service pages light their own stop.
+- **Photos:** full natural colour everywhere; no filters (owner, 2026-11-04).
+- **Section rhythm (home):** graphite hero, aluminium (work carousel), dark (quote), aluminium (reviews), dark (circuits), aluminium (power path), full-bleed family photo, aluminium (towns), dark (FAQ), brushed footer.
+- **Registry fields to use when this is added to the template registry:** heroComposition "brushed-graphite hero, headline left, owner-at-panel photo right with a fanned three-photo proof card and the Google rating"; displayFont "Montserrat 850-900"; paletteFamily "graphite and brushed steel with current blue"; cardStyle "circuit cards, machined review plates, screwed steel enclosures, label-maker tape"; brandMark "the shark fin"; atmosphere "a slow glint across brushed metal and a pulsing 24/7 light".
+
+## 3. Registry fields (v1 look, superseded by 2b) (for `docs/design-registry.json` in the template, entry "fins-electric")
 ```json
 {
   "client": "fins-electric",

@@ -1,0 +1,26 @@
+---
+// The quote request in a steel enclosure on a dark band: copy and the big number on the left, the Netlify form (exactly
+// as QuoteForm.astro defines it, SMS consent included) on the right. Used on the homepage, contact, services and towns.
+import QuoteForm from './QuoteForm.astro';
+import { emHtml } from '../lib/text';
+import { hoursText, site, tel } from '../lib/site';
+interface Props { formId: string; heading?: string; intro?: string; where: string }
+const { formId, heading = "Tell us what's going on. *We'll call you back.*", intro = 'Two boxes to start: your name and number. Add the rest if you like. It reaches us directly, not a call center.', where } = Astro.props;
+const thin = (h: string) => emHtml(h).replace(/<em>/g, '<span class="thin">').replace(/<\/em>/g, '</span>');
+---
+<section class="band dk" id="quote" aria-labelledby={`${formId}-h`}>
+  <div class="wrap quote">
+    <div class="quote-copy">
+      <p class="tape">Request a quote</p>
+      <h2 id={`${formId}-h`} set:html={thin(heading)} />
+      {intro && <p>{intro}</p>}
+      <slot />
+      <a class="bigphone" href={tel} data-cta={`${where}_quote_side`}><small>{site.business.open24h ? 'Day or night' : hoursText}</small>{site.business.phone}</a>
+      <a class="textlink" href={site.booking.jobberUrl} rel="noopener" data-book={`${where}_quote`}>Prefer to pick a time? Schedule online →</a>
+    </div>
+    <div class="enclosure">
+      <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span><span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
+      <QuoteForm id={formId} />
+    </div>
+  </div>
+</section>

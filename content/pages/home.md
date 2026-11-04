@@ -1,13 +1,13 @@
 ---
 title: "Electrician in Venice, FL | Panel Upgrades | Fins Electric"
 description: "Family-owned Venice electrician for panel and service upgrades, generators and EV chargers, plus lighting and repairs from Bradenton to Punta Gorda."
-heading: "Your Venice electrician, from the *panel* out"
-kicker: "Family-owned · Venice, FL"
-intro: "Panel and service upgrades, generators and EV chargers, plus lighting and repairs, from the family that answers the phone."
+heading: "Trusted electricians in *Southwest Florida.*"
+kicker: "Venice · Family-owned"
+intro: "Family-owned in Venice. Panel and service upgrades, generator hookups and EV chargers, plus the lighting and repairs that run off them."
 path: "/"
 layout: "home"
-image: "/images/team/owner-at-open-van-waterfront.jpg"
-imageAlt: "The Fins Electric owner standing at the open back of his stocked work van on the Venice waterfront"
+image: "/images/team/owner-at-panel.jpg"
+imageAlt: "The Fins Electric owner, arms crossed and smiling, beside an open breaker panel"
 gallery:
   - photo: "/images/work/panel-work-screwdriver.jpg"
     alt: "Electrician working on the breakers of an open electrical panel"

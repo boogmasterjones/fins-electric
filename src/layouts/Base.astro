@@ -3,15 +3,17 @@ import '../styles/site.css';
 import Analytics from '../components/Analytics.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Icon from '../components/Icon.astro';
 import { getLocations, getServices } from '../lib/content';
 import { canonicalUrl, site, tel } from '../lib/site';
 import { businessSchema, serializeJsonLd } from '../lib/schema';
+import { imageInfo } from '../lib/images';
 
-interface Props { title: string; description: string; image?: string; noindex?: boolean; ogType?: 'website' | 'article'; jsonLd?: Record<string, unknown>[]; bodyClass?: string; footerCta?: boolean }
-const { title, description, image, noindex = false, ogType = 'website', jsonLd = [], bodyClass, footerCta = true } = Astro.props;
+interface Props { title: string; description: string; image?: string; imageAlt?: string; noindex?: boolean; ogType?: 'website' | 'article'; jsonLd?: Record<string, unknown>[]; bodyClass?: string; preload?: string }
+const { title, description, image, imageAlt, noindex = false, ogType = 'website', jsonLd = [], bodyClass, preload } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname);
-const ogImage = `${site.site.url}${image ?? site.site.defaultOgImage}`;
+const ogPath = image ?? site.site.defaultOgImage;
+const ogImage = `${site.site.url}${ogPath}`;
+const ogInfo = await imageInfo(ogPath);
 const gaId = site.site.gaMeasurementId;
 // One business node on every page (SITE_RULES 5.10).
 const [services, locations] = await Promise.all([getServices(), getLocations()]);
@@ -28,7 +30,7 @@ const business = businessSchema(locations.map((l) => `${l.data.city}, ${l.data.r
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0B2440" />
+    <meta name="theme-color" content="#0b1016" />
     <meta name="format-detection" content="telephone=no" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
@@ -36,12 +38,16 @@ const business = businessSchema(locations.map((l) => `${l.data.city}, ${l.data.r
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.business.name} />
     <meta property="og:image" content={ogImage} />
+    {ogInfo && <meta property="og:image:width" content={String(ogInfo.width)} />}
+    {ogInfo && <meta property="og:image:height" content={String(ogInfo.height)} />}
+    <meta property="og:image:alt" content={imageAlt ?? `${site.business.name}, a family-owned electrician in Venice, FL`} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="preload" href="/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
     <script is:inline type="application/ld+json" set:html={serializeJsonLd(business)} />
     {jsonLd.map((item) => <script is:inline type="application/ld+json" set:html={serializeJsonLd(item)} />)}
     {gaId && <Analytics id={gaId} />}
@@ -53,11 +59,8 @@ const business = businessSchema(locations.map((l) => `${l.data.city}, ${l.data.r
     <main id="main">
       <slot />
     </main>
-    <Footer cta={footerCta} />
-    <nav class="callbar" data-callbar aria-label="Quick contact">
-      <a class="btn btn-call" href={tel} data-cta="call_bar"><Icon name="phone" size={20} />Call now</a>
-      <a class="btn btn-ghost" href={site.cta.href} data-quote="call_bar">Get a quote</a>
-    </nav>
+    <Footer />
+    <a class="callbar" href={tel} data-callbar data-cta="call_bar"><span class="led" aria-hidden="true"></span>Call {site.business.open24h ? '24/7' : 'now'} · <span class="nowrap">{site.business.phone}</span></a>
     <script is:inline src="/js/main.js" defer></script>
   </body>
 </html>

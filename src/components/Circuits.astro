@@ -1,0 +1,34 @@
+---
+// The services as circuits on a dark band: CKT 01 (panels, the focus) leads, then the rest. Each card shows a real job
+// photo in full colour; generators have no photos yet, so that card shows the hookup drawn as a one-line diagram.
+import Photo from './Photo.astro';
+import { getServices } from '../lib/content';
+interface Props { all?: boolean; headingLevel?: 'h2' | 'h3' }
+const { all = false, headingLevel = 'h3' } = Astro.props;
+const services = await getServices();
+// Card photos chosen for the small frame (not every service's hero crops well at 200 px tall).
+const CARD: Record<string, string> = { panel: '/images/work/panel-breaker-wiring.jpg', service: '/images/work/meter-bank-job.jpg', ev: '/images/work/ev-charger-garage-job.jpg', circuits: '/images/work/crystal-fixture-closeup.jpg' };
+const H = headingLevel;
+---
+<div class:list={['ckts', all && 'ckts--all']} data-stagger>
+  {services.map((s, i) => {
+    const img = CARD[s.data.diagram] ?? (s.data.heroMode === 'photo' ? s.data.image : undefined);
+    const label = s.data.navLabel ?? s.data.name;
+    return (
+      <a class:list={['ckt', i === 0 && 'ckt--lead']} href={`/services/${s.id}`} data-glare>
+        {img ? (
+          <span class="ckt-img"><Photo src={img} alt="" sizes={i === 0 && !all ? '(max-width: 860px) 82vw, (max-width: 1080px) 92vw, 460px' : '(max-width: 860px) 82vw, 380px'} /></span>
+        ) : (
+          <svg class="ckt-draw" viewBox="0 0 300 220" aria-hidden="true"><path class="d-wire" d="M20 60H118" /><rect x="118" y="38" width="48" height="44" rx="6" /><path d="M134 52l8 8-8 8M150 52v16" /><path class="d-wire" d="M166 60H210V122" /><rect x="150" y="122" width="124" height="70" rx="10" /><path d="M162 192v12M262 192v12M172 140h40M172 156h40M240 146l-10 16h14l-10 16" /><text x="20" y="44">PANEL</text><text x="118" y="104">TRANSFER SW.</text><text x="150" y="216">GENERATOR</text></svg>
+        )}
+        <span class="ckt-body">
+          <span class="ckt-n">CKT {String(i + 1).padStart(2, '0')}</span>
+          <H class="h3like">{label}</H>
+          <p>{s.data.summary}</p>
+          <span class="ckt-go">{label} →</span>
+        </span>
+      </a>
+    );
+  })}
+</div>
+<p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
