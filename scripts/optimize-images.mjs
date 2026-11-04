@@ -46,6 +46,12 @@ for (const file of walk(IMAGES)) {
       await sharp(file).resize({ width: 800 }).webp({ quality: 78, effort: 5 }).toFile(small);
       converted++;
     }
+    // A 400 px copy for small frames (cards, the hero's proof stack, phone galleries).
+    const tiny = file.slice(0, -ext.length) + '-400w.webp';
+    if (Math.min(meta.width ?? 0, MAX_EDGE) > 400 && (!existsSync(tiny) || statSync(tiny).mtimeMs < statSync(file).mtimeMs)) {
+      await sharp(file).resize({ width: 400 }).webp({ quality: 76, effort: 5 }).toFile(tiny);
+      converted++;
+    }
   } catch (error) {
     // A damaged or mislabelled file is served as-is rather than failing the whole build.
     console.warn(`images: skipped ${file.slice(PUBLIC.length)} (${error.message.split('\n')[0]})`);
