@@ -35,6 +35,11 @@ for (const file of walk(DIST)) {
   const head = html.match(/<head>([\s\S]*?)<\/head>/i)?.[1] ?? '';
   const noindex = /name="robots"[^>]*noindex/i.test(head);
   if (noindex) noindexPages.push(page.replace(/\.html$/, '').replace(/\/index$/, '/'));
+  // Photos always show in full colour (owner, 2026-11-04): no grayscale, sepia or desaturating filter anywhere in the page's CSS.
+  for (const css of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) {
+    const bad = css[1].match(/filter:[^;}]*(grayscale\(|sepia\(|saturate\(\s*0?\.\d|saturate\(\s*0\s*\))/i);
+    if (bad) errors.push(`${page}: a colour-draining filter in the CSS ("${bad[0].slice(0, 60)}"); photos must stay in full colour`);
+  }
 
   const title = head.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim() ?? '';
   const description = head.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? '';
@@ -78,7 +83,8 @@ for (const file of walk(DIST)) {
   if (h1s.length !== 1) errors.push(`${page}: expected exactly one <h1>, found ${h1s.length}`);
   for (const img of html.matchAll(/<img\b[^>]*>/gi)) {
     const tag = img[0];
-    if (!/\salt="/.test(tag)) errors.push(`${page}: image without alt: ${attr(tag, 'src')}`);
+    // A bare `alt` (how Astro writes alt="") is a valid empty alt for a decorative photo.
+    if (!/\salt(="|[\s>])/.test(tag)) errors.push(`${page}: image without alt: ${attr(tag, 'src')}`);
     if (!/width="/.test(tag) || !/height="/.test(tag)) warnings.push(`${page}: image without width/height: ${attr(tag, 'src')}`);
   }
   for (const w of html.matchAll(/<div[^>]*data-phone-photo[^>]*>/g)) if (!/aria-hidden="true"/.test(w[0])) errors.push(`${page}: data-phone-photo wrapper without aria-hidden`);
