@@ -46,7 +46,7 @@ We don't think fear sells generators, and we won't try. A generator is a plannin
 
 A standby generator sits outside on a pad and runs on natural gas or propane. When the power goes out, an **automatic transfer switch** senses it, starts the generator and moves your home over. When utility power returns, it switches back and shuts the generator down. You don't have to be home.
 
-Standby units can be sized to run the whole house or a chosen set of circuits. They cost more and take more planning, but they are the "set it and forget it" option.
+Standby units can be sized to run the whole house or a chosen set of circuits. They cost more and take more planning, but they are the "set it and forget it" option. We work with **Generac** and **Kohler** standby generators.
 
 ### A portable generator hookup
 
