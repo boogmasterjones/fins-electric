@@ -5,7 +5,7 @@
 import CtaRow from './CtaRow.astro';
 import Icon from './Icon.astro';
 import reviews from '../../data/reviews.json';
-import { ratingText, site } from '../lib/site';
+import { fiveStar, ratingText, site } from '../lib/site';
 import { emHtml } from '../lib/text';
 interface Props { heading?: string; id?: string; compact?: boolean; where?: string; quote?: string; cta?: boolean }
 const { heading = 'What Venice says *after we leave.*', id = 'reviews', compact = false, where = 'reviews', quote, cta = true } = Astro.props;
@@ -18,7 +18,7 @@ const thin = (h: string) => emHtml(h).replace(/<em>/g, '<span class="thin">').re
 <section class="band alu lt reviews" id={id} aria-labelledby={`${id}-h`}>
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div data-reveal><p class="tape">Google reviews</p><h2 id={`${id}-h`} set:html={thin(heading)} /></div>
+      <div data-reveal><p class="tape">{fiveStar ? '5-Star rated on Google' : 'Google reviews'}</p><h2 id={`${id}-h`} set:html={thin(heading)} /></div>
       {rating && r && (
         <a class="rating" href={site.business.googleMapsUrl} rel="noopener" target="_blank" data-reveal>
           <span class="rating-n" data-count={r.value.toFixed(1)} data-dec="1">{r.value.toFixed(1)}</span>

@@ -4,7 +4,7 @@
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
 import { navLinks } from '../lib/nav';
-import { hoursText, site, tel } from '../lib/site';
+import { fiveStar, hoursText, site, tel } from '../lib/site';
 const { services, areas } = await navLinks();
 const year = new Date().getFullYear();
 const social = [
@@ -19,7 +19,7 @@ const social = [
     <div class="ftr-top foot-cta">
       <div>
         <Brand large />
-        <p class="muted">{site.business.tagline}<br />Panels, generators, EV chargers and everything in between.</p>
+        <p class="muted">{site.business.tagline}<br />Panels, generators, EV chargers and everything in between.{fiveStar && <><br /><a href="/reviews">5-star rated on Google</a></>}</p>
       </div>
       <div class="ftr-call">
         <p class="tape tape--dark">{hoursText}</p>

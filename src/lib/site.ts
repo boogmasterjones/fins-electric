@@ -76,6 +76,10 @@ export function ratingText(): string | null {
   return `${r.value.toFixed(1)} on Google · ${r.count} reviews`;
 }
 
+/** True only while the fresh Google read is a full 5.0, so "5-star rated on Google" never shows when it isn't true
+ * (owner, 2026-11-07: say "5 stars" wherever it is true). */
+export const fiveStar = ratingText() !== null && site.business.rating?.value === 5;
+
 // Pages are emitted as /about.html and served by Netlify as /about.
 export function canonicalUrl(pathname: string): string {
   const clean = pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/+$/, '');
