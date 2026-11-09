@@ -54,7 +54,7 @@ For seasonal owners in Port Charlotte, a quick check before you leave for the su
 
 ## Electrician services in Port Charlotte, FL
 
-Looking for an electrician in Port Charlotte, FL? We're a family-owned business that explains options and pricing before we start, and reviewers say we're punctual and clean. We work Monday to Friday, 8 to 5.
+Looking for an electrician in Port Charlotte, FL? We're a family-owned business that explains options and pricing before we start, and reviewers say we're punctual and clean.
 
 Call (941) 303-8839 or [send us your project details](/contact), and we'll get back to you to find a time.
 

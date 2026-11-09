@@ -54,7 +54,7 @@ Many Punta Gorda residents also split the year between here and somewhere else. 
 
 ## Electrician services in Punta Gorda, FL
 
-If you need an electrician in Punta Gorda, FL, we'll explain what we find and what your options are before we start. We're a family-owned business, and reviewers say we're honest, timely and professional. We work Monday to Friday, 8 to 5.
+If you need an electrician in Punta Gorda, FL, we'll explain what we find and what your options are before we start. We're a family-owned business, and reviewers say we're honest, timely and professional.
 
 Reach us at (941) 303-8839 or send a request through our [quote form](/#quote).
 

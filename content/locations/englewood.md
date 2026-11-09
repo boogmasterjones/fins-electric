@@ -54,7 +54,7 @@ We also see a lot of seasonal and second homes in Englewood. If your house sits 
 
 ## Electrician services in Englewood, FL
 
-If you need an electrician in Englewood, FL, we'll treat your home the way we'd treat our own: explain what we find, give you options and do the work cleanly. We're a family-owned business from Venice, and we work Monday to Friday, 8 to 5.
+If you need an electrician in Englewood, FL, we'll treat your home the way we'd treat our own: explain what we find, give you options and do the work cleanly. We're a family-owned business from Venice.
 
 Call us at (941) 303-8839 or send a request through our [quote form](/#quote), and we'll follow up to set a time.
 

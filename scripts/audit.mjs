@@ -9,7 +9,11 @@ const site = JSON.parse(readFileSync('data/site.json', 'utf8'));
 const PHONE_E164 = '+1' + site.business.phone.replace(/\D/g, '');
 const BANNED_NUMBERS = [/893[\s.)-]*9092/, /946[\s.)-]*0004/];
 // Claims on hold until the client confirms them (business profile in Hubert). Warnings: read each one.
-const HELD = [/\blicensed\b/i, /\binsured\b/i, /\blicen[cs]e (no|number|#)/i, /\bEC\d{6,}/, /\byears? (of experience|in business)\b/i, /\bwarrant(y|ies)\b/i, /\bguarantee/i, /\bfinanc(e|ing)\b/i, /#1\b/, /\b(best|top-rated|top rated) electrician/i, /\bgenerac\b|\bkohler\b|\bchargepoint\b/i, /\$\s?\d/];
+// "Licensed", "insured" and the licence number leave this list only once business.facts and business.license confirm them
+// (licence EC13013714 checked on the state's DBPR lookup 2026-11-09: current, active to 2028-08-31). Any other EC number still warns.
+const F = site.business.facts;
+const LIC = F.licensed && site.business.license ? site.business.license.number : null;
+const HELD = [...(F.licensed ? [] : [/\blicensed\b/i, /\blicen[cs]e (no|number|#)/i]), ...(F.insured ? [] : [/\binsured\b/i]), LIC ? new RegExp(`\\b(?!${LIC}\\b)EC\\d{6,}`) : /\bEC\d{6,}/,/\byears? (of experience|in business)\b/i, /\bwarrant(y|ies)\b/i, /\bguarantee/i, /\bfinanc(e|ing)\b/i, /#1\b/, /\b(best|top-rated|top rated) electrician/i, /\bgenerac\b|\bkohler\b|\bchargepoint\b/i, /\$\s?\d/];
 const WORD_TARGETS = { services: 1000, locations: 800, blog: 600 };
 const errors = [];
 const warnings = [];
@@ -121,6 +125,8 @@ for (const file of walk(DIST)) {
     if (m) warnings.push(`${page}: claim word "${m[0]}" (claims on hold: confirm it is not a claim) …${bodyText.slice(Math.max(0, m.index - 50), m.index + 60)}…`);
   }
   if (/24\/7/.test(bodyText) && !site.business.open24h) errors.push(`${page}: says 24/7 while business.open24h is false`);
+  // Hours live in data/site.json only: with 24/7 on, written weekday hours in copy contradict the site (found on 10 town pages, 2026-11-09).
+  if (site.business.open24h && /\b(Monday to Friday|Mon(day)?\s*[–-]\s*Fri(day)?|8 to 5|8\s*(am)?\s*[–-]\s*5\s*pm)\b/i.test(bodyText)) errors.push(`${page}: written weekday hours in the copy while the site says Available 24/7 (hours come from data/site.json)`);
   const section = Object.keys(WORD_TARGETS).find((s) => page.startsWith(`/${s}/`));
   if (section && !noindex) {
     const words = bodyText.split(/\s+/).length;

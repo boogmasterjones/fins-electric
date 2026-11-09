@@ -48,7 +48,7 @@ Not every call is a big project. We also handle [lighting, ceiling fans, outlets
 
 ## Electrician services in Venice, FL
 
-When you need an electrician in Venice, FL, you want someone close, someone who explains things and someone who shows up when they said they would. That's the standard we hold ourselves to as a local, family-owned business. We work Monday to Friday, 8 to 5, and you can reach us at (941) 303-8839 or send a request through our [quote form](/#quote).
+When you need an electrician in Venice, FL, you want someone close, someone who explains things and someone who shows up when they said they would. That's the standard we hold ourselves to as a local, family-owned business. You can reach us at (941) 303-8839 or send a request through our [quote form](/#quote).
 
 Venice homes range from island cottages to brand-new builds, so we don't use one approach for everyone. We look at your panel, your service and how you actually use your home, then recommend the smallest change that solves the problem properly. If you're planning a remodel, an EV, a generator or just want an honest look at an old panel, we're happy to start there.
 

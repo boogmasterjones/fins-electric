@@ -54,7 +54,7 @@ A lot of Bradenton homeowners also have family coming and going, rentals, or a p
 
 If you're looking for an electrician in Bradenton, FL who'll explain your options in plain words, we'd like to help. We're a small, family-owned business from Venice, and reviewers say we listen to what you want instead of pushing an agenda.
 
-We work Monday to Friday, 8 to 5. Call (941) 303-8839 or [send us your project](/contact).
+Call (941) 303-8839 or [send us your project](/contact).
 
 ### Electrical services we provide in Bradenton
 
