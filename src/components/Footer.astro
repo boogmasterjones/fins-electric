@@ -4,7 +4,7 @@
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
 import { navLinks } from '../lib/nav';
-import { hoursText, site, tel } from '../lib/site';
+import { hoursText, licenseLine, licensedInsured, site, tel } from '../lib/site';
 const { services, areas } = await navLinks();
 const year = new Date().getFullYear();
 const social = [
@@ -53,6 +53,7 @@ const social = [
     </div>
     <p class="ftr-legal">
       <span>© {year} {site.business.legalName} · Based in {site.business.address.city}, {site.business.address.region} · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      {(licensedInsured || licenseLine) && <span>{[licensedInsured, licenseLine].filter(Boolean).join(' · ')}{site.business.license && <> · <a href={site.business.license.verifyUrl} rel="noopener" target="_blank">Verify with the state<span class="sr-only"> (opens in a new tab)</span></a></>}</span>}
       <span>Electrician serving Venice, Sarasota, North Port, Englewood, Port Charlotte, Punta Gorda, Bradenton, Lakewood Ranch, Siesta Key &amp; Longboat Key</span>
     </p>
   </div>

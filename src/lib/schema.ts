@@ -42,6 +42,16 @@ export function businessSchema(cities: string[], serviceNames: string[]): JsonLd
     potentialAction: { '@type': 'ScheduleAction', target: site.booking.jobberUrl, name: site.booking.label },
     ...(business.sameAs.length > 0 && { sameAs: business.sameAs }),
     ...(business.googleMapsUrl && { hasMap: business.googleMapsUrl }),
+    ...(business.foundingYear && { foundingDate: String(business.foundingYear) }),
+    ...(business.facts.licensed && business.license && {
+      hasCredential: {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'license',
+        name: `${business.license.board} ${business.license.number}`,
+        identifier: business.license.number,
+        recognizedBy: { '@type': 'GovernmentOrganization', name: 'Florida Department of Business and Professional Regulation', url: 'https://www.myfloridalicense.com/' },
+      },
+    }),
   };
 }
 

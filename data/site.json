@@ -32,12 +32,18 @@
     "hoursLabel": "Mon–Fri, 8 am–5 pm",
     "facts": {
       "familyOwned": true,
-      "licensed": false,
-      "insured": false,
+      "licensed": true,
+      "insured": true,
       "freeEstimates": false
     },
-    "license": null,
-    "rating": { "value": 5.0, "count": 18, "asOf": "2026-11-03", "source": "Google" },
+    "license": {
+      "number": "EC13013714",
+      "board": "Florida Certified Electrical Contractor",
+      "verifyUrl": "https://www.myfloridalicense.com/wl11.asp?mode=0&SID=&brd=&typ=",
+      "verifiedOn": "2026-11-09"
+    },
+    "foundingYear": 2024,
+    "rating": { "value": 5.0, "count": 18, "asOf": "2026-11-09", "source": "Google" },
     "googleMapsUrl": "https://maps.google.com/?cid=14633383358903491578",
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61563789994045",

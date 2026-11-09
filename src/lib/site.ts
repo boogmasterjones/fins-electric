@@ -37,6 +37,8 @@ const siteSchema = z
       // Only what the client has confirmed. Each false fact must never be claimed in copy.
       facts: z.object({ familyOwned: z.boolean(), licensed: z.boolean(), insured: z.boolean(), freeEstimates: z.boolean() }),
       license: z.object({ number: z.string(), board: z.string(), verifyUrl: z.url(), verifiedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).nullable(),
+      // The year the business opened: schema foundingDate only. Never turned into "years of experience" copy.
+      foundingYear: z.number().int().min(1900).optional(),
       // Only from the live Google listing itself, with the date it was read. Never rating markup (SITE_RULES 3.2).
       rating: z.object({ value: z.number().min(1).max(5), count: z.number().int().min(1), asOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), source: z.literal('Google') }).nullable(),
       googleMapsUrl: optionalUrl,
@@ -48,6 +50,7 @@ const siteSchema = z
   })
   .superRefine((d, ctx) => {
     if (d.business.kind === 'lead-gen' && d.business.rating) ctx.addIssue({ code: 'custom', path: ['business', 'rating'], message: 'A lead-gen site cannot show a rating' });
+    if (d.business.facts.licensed && !d.business.license) ctx.addIssue({ code: 'custom', path: ['business', 'license'], message: 'licensed is true but no verified licence is on file' });
     if (/free/i.test(d.cta.label) && !d.business.facts.freeEstimates) ctx.addIssue({ code: 'custom', path: ['cta', 'label'], message: 'The CTA claims free estimates, but business.facts.freeEstimates is false' });
     if (/893-?9092|946-?0004/.test(d.business.phone)) ctx.addIssue({ code: 'custom', path: ['business', 'phone'], message: 'That number must never be published' });
     if (d.site.stage === 'live' && !d.site.gaMeasurementId) ctx.addIssue({ code: 'custom', path: ['site', 'gaMeasurementId'], message: 'A live site needs its GA4 measurement ID' });
@@ -66,6 +69,10 @@ export const phoneE164 = tel.replace('tel:', '');
 
 /** "Open 24/7" or the posted hours, from the one switch. */
 export const hoursText = site.business.open24h ? 'Available 24/7' : site.business.hoursLabel;
+
+/** "Licensed & insured" only when both are confirmed in business.facts; the licence line only when a verified number is on file. */
+export const licensedInsured = site.business.facts.licensed && site.business.facts.insured ? 'Licensed & insured' : null;
+export const licenseLine = site.business.facts.licensed && site.business.license ? `${site.business.license.board} ${site.business.license.number}` : null;
 
 /** The rating chip text, or null. Only shown while the read is under 45 days old (re-check monthly). */
 export function ratingText(): string | null {
