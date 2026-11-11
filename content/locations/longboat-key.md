@@ -56,7 +56,7 @@ In condos, the same thinking applies on a smaller scale. A unit's panel, outlets
 
 If you need an electrician on Longboat Key, FL, we'll explain what we find and give you options before any work starts. We're a family-owned business, and reviewers say we're professional, friendly and respectful of their homes.
 
-We work Monday to Friday, 8 to 5. Call (941) 303-8839 or send a request through our [quote form](/#quote).
+Call (941) 303-8839 or send a request through our [quote form](/#quote).
 
 ### Electrical services we provide on Longboat Key
 

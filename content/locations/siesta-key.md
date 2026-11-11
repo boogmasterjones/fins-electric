@@ -56,7 +56,7 @@ For full-time residents near the village and along the canals, the same salt-air
 
 If you need an electrician on Siesta Key, FL, we'll explain what salt air has done to your equipment and what we'd do about it, without upselling. We're a family-owned business, and reviewers describe us as honest, timely and professional.
 
-We work Monday to Friday, 8 to 5. Call (941) 303-8839 or [send us the details](/contact).
+Call (941) 303-8839 or [send us the details](/contact).
 
 ### Electrical services we provide on Siesta Key
 

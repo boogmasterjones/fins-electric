@@ -52,7 +52,7 @@ Many Lakewood Ranch owners also want their homes to look finished inside. Swappi
 
 If you need an electrician in Lakewood Ranch, FL, we'll start by listening to what you want and explaining what your home can handle. We're a small, family-owned business, and reviewers say we're professional, friendly and clean.
 
-We work Monday to Friday, 8 to 5. Call (941) 303-8839 or send a request through our [quote form](/#quote).
+Call (941) 303-8839 or send a request through our [quote form](/#quote).
 
 ### Electrical services we provide in Lakewood Ranch
 

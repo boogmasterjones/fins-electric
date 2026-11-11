@@ -39,7 +39,7 @@ Status: **v1, built 2026-11-03, not pushed, not deployed.** `data/site.json` has
 ## Facts rules for this client
 
 - Phone everywhere: **(941) 303-8839** (the tracked Telnyx line; it forwards to his cell). Never publish (941) 893-9092 (personal cell) or (941) 946-0004 (old number). The build and the audit both refuse them.
-- **Claims on hold until Stephen confirms:** licence number, "licensed & insured", years in business, warranties, brands or dealer status, financing, prices, "#1"/"best". The audit warns on those words. `business.facts` in `data/site.json` holds only what is confirmed.
+- **Confirmed facts (2026-11-09):** licensed and insured, licence EC13013714 (DBPR current to 2028-08-31), opened 2024, 24/7, standby installs + portable hookups (Generac, Kohler). **Never:** warranties/guarantees, financing, prices, "#1"/"best", years of experience, past generator installs. The audit warns on held words; `business.facts` in `data/site.json` holds only what is confirmed.
 - **24/7:** `business.open24h` (the one switch). ON since the owner's word on 2026-11-03 ("24/7 is correct"). It drives the "Available 24/7" lines and the schema hours (all week, 00:00–23:59). Set it to `false` and the site shows `hoursLabel` (Mon–Fri 8–5) everywhere instead.
 - **Rating:** shown only from the live Google listing with the date it was read (`business.rating.asOf`); it hides itself 45 days after that date. Re-read the listing and update `asOf` monthly. Never rating markup.
 - Real photos only. The panel photos are a staged panel on a garage wall: never caption them as a customer's home. Children are never named.

@@ -56,7 +56,7 @@ New homeowners in North Port often have a list on day one: more outdoor outlets,
 
 When you need an electrician in North Port, FL, it helps to have one close by who knows the mix of homes here, from new construction to older block houses with original panels. We're a small, family-owned business, and reviewers say we listen to what you want instead of pushing an agenda. That's how we like to work.
 
-We're available Monday to Friday, 8 to 5. Call (941) 303-8839 or send us the details through our [quote form](/#quote).
+Call (941) 303-8839 or send us the details through our [quote form](/#quote).
 
 ### Electrical services we provide in North Port
 

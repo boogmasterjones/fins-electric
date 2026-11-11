@@ -13,7 +13,7 @@ import QuoteSection from '../components/QuoteSection.astro';
 import Reviews from '../components/Reviews.astro';
 import { getHome, getLocations } from '../lib/content';
 import { faqSchema } from '../lib/schema';
-import { fiveStar, hoursText, ratingText, site } from '../lib/site';
+import { fiveStar, hoursText, licensedInsured, ratingText, site } from '../lib/site';
 import { emHtml } from '../lib/text';
 
 const home = await getHome();
@@ -47,7 +47,7 @@ const proof = ['/images/work/panel-breakers-hands.jpg', '/images/work/crystal-fi
             <span class="pc-txt">
               <span class="pc-k">{fiveStar ? '5-Star Rated on Google' : 'Rated on Google'}</span>
               <span class="pc-score"><b data-count={rating.value.toFixed(1)} data-dec="1">{rating.value.toFixed(1)}</b><span class="stars" aria-hidden="true">★★★★★</span></span>
-              <span class="pc-s">{rating.count} reviews · real jobs, real photos</span>
+              <span class="pc-s">{rating.count} reviews{licensedInsured ? ` · ${licensedInsured.toLowerCase()}` : ' · real jobs, real photos'}</span>
             </span>
           ) : (
             <span class="pc-txt"><span class="pc-k">Family-owned in Venice</span><span class="pc-s">Real jobs, real photos. Read our Google reviews</span></span>

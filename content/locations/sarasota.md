@@ -56,7 +56,7 @@ If you've just bought an older Sarasota house, it's also a good time for a walk-
 
 If you're looking for an electrician in Sarasota, FL who will explain what's going on rather than just quote a number, we'd like to help. Reviewers say we educate them on options and pricing differences, and that's how we approach every job: what we found, what it means and what we'd do in your place.
 
-We work Monday to Friday, 8 to 5. Call (941) 303-8839 or [tell us about your project](/contact), and we'll get back to you to set a time.
+Call (941) 303-8839 or [tell us about your project](/contact), and we'll get back to you to set a time.
 
 ### Electrical services we provide in Sarasota
 
