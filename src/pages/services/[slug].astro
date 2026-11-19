@@ -36,10 +36,10 @@ const jsonLd = [serviceSchema(d.name, d.description, path, cities), breadcrumbSc
 const related = all.filter((s) => s.id !== entry.id);
 const photoHero = d.heroMode === 'photo' && d.image ? { src: d.image, alt: d.imageAlt! } : undefined;
 const steps = [
-  { t: 'We look first', s: 'At what you have now and what you’re planning to add.' },
-  { t: 'We tell you plainly', s: 'What it can take, what it can’t, your options and what each one costs.' },
-  { t: 'We do the work', s: 'Neat, labelled circuits and a tidy finish.' },
-  { t: 'We test and clean up', s: 'Everything back on, and nothing left behind.' },
+  { t: 'We look first.', s: 'We see what you have now and what you want to add.' },
+  { t: 'We tell you plainly.', s: 'We say what it can take and what it can’t. You get your choices and what each one costs.' },
+  { t: 'We do the work.', s: 'Neat, labelled circuits and a tidy finish.' },
+  { t: 'We test and clean up.', s: 'Everything is back on, and nothing is left behind.' },
 ];
 ---
 <Base title={d.title} description={d.description} image={d.image} imageAlt={d.imageAlt} jsonLd={jsonLd}>

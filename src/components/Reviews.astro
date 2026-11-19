@@ -22,7 +22,7 @@ const thin = (h: string) => emHtml(h).replace(/<em>/g, '<span class="thin">').re
       {rating && r && (
         <a class="rating" href={site.business.googleMapsUrl} rel="noopener" target="_blank" data-reveal>
           <span class="rating-n" data-count={r.value.toFixed(1)} data-dec="1">{r.value.toFixed(1)}</span>
-          <span><span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span><small>{r.count} Google reviews · read {asOf}</small><span class="sr-only">, see them all on Google (opens in a new tab)</span></span>
+          <span><span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span><small>{r.count} Google reviews · read {asOf}</small><span class="sr-only">. See them all on Google (opens in a new tab).</span></span>
         </a>
       )}
     </div>

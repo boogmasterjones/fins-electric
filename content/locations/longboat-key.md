@@ -1,76 +1,76 @@
 ---
 title: "Electrician on Longboat Key, FL | Fins Electric"
-description: "Longboat Key electrician for condo and home panel work, salt-worn meter cans, generator hookups, EV chargers and lighting. Family-owned, based in Venice, FL."
+description: "Need an electrician on Longboat Key? Salt air wears out meters and panels. We fix them. We add EV chargers, lights and generator hookups. Family-owned, from Venice."
 name: "Longboat Key"
 city: "Longboat Key"
 region: "FL"
 county: "Sarasota & Manatee counties"
 heading: "Longboat Key electrical work for homes, condos and seasonal stays"
 kicker: "Longboat Key, two counties"
-summary: "Panel and meter work, generator hookups, EV chargers and lighting for Longboat Key homes and condos, from a family-owned electrician based in Venice."
+summary: "Panels, meters, generator hookups and EV chargers. Lights, too. For Longboat Key homes and condos. A family shop from Venice."
 order: 10
 nearby: ["siesta-key", "sarasota", "bradenton"]
 updatedAt: 2026-11-03
 faqs:
   - question: "Do you work on both ends of Longboat Key?"
-    answer: "Yes. The key is split between Sarasota and Manatee counties, and we work on both ends."
+    answer: "Yes. The key is split between Sarasota and Manatee counties. We work on both ends."
   - question: "We're only here in winter. Can you check our home's electrical before we arrive?"
-    answer: "Often, yes, with access arranged ahead of time. Call us and we'll talk through what you'd like checked."
+    answer: "Often, yes. We just need a way in, set up ahead of time. Call us. We'll talk about what you'd like checked."
   - question: "Can you replace the lighting in our condo?"
-    answer: "Yes. We install fixtures, pendants, under-cabinet lights, mirrors and fans inside units. Building systems usually go through your association."
+    answer: "Yes. We put in lights, pendants and under-cabinet lights. We do lit mirrors and fans inside units, too. Building systems most often go through your HOA."
 ---
 
-Longboat Key is a long, narrow barrier island between Sarasota Bay and the Gulf, split between Sarasota County on the south end and Manatee County on the north. It's home to a lot of condos and beachfront buildings, along with single-family homes on the bay side and canals. Many owners are seasonal, which means homes that sit empty for months in the humid, salty air.
+Longboat Key is a long, thin island. It sits between Sarasota Bay and the Gulf. The south end is in Sarasota County. The north end is in Manatee County. There are lots of condos and beachfront buildings. There are also houses on the bay side and on canals. Many owners are here for just part of the year. So many homes sit empty for months in damp, salty air.
 
-We're a family-owned electrician based in Venice, and we work on the key for owners who want their homes and units looked after properly. Here's what that usually means. See everything we do on our [homepage](/).
+We're a family-owned electrician based in Venice. We work on the key for owners who want good care. That goes for homes and units. Here is what that most often means. See all we do on our [home page](/).
 
-## Panels and service equipment that live with salt
+## Panels and service gear that live with salt
 
-On Longboat Key the Gulf is never far away, and salt air wears on meter cans, outdoor panels and connections. Inside older homes and units, panels can be original and crowded, and insurers often ask about certain older brands during a 4-point inspection.
+On Longboat Key, the Gulf is never far. Salt air wears on meter cans, outdoor panels and hookups. Inside old homes and units, panels may be the first ones. They may be crowded, too. Insurers often ask about some old brands in a 4-point check.
 
-We'll check your panel and the equipment where power enters the house and tell you what we find. An [electrical panel upgrade](/services/electrical-panel-upgrades) may be right for a worn or undersized panel. For a single-family home with corroded or undersized service equipment, a [service upgrade with a new meter can](/services/electrical-service-upgrades) is often the cleaner fix. FPL, a permit and an inspection are usually part of that work, and we'll explain each step. In condos, building-wide equipment is handled through the association.
+We'll check your panel. We'll check the gear where power comes into the house. Then we'll tell you what we find. A worn or small panel may need an [electrical panel upgrade](/services/electrical-panel-upgrades). Some houses have rusted or small service gear. For those, we suggest a [service upgrade with a new meter can](/services/electrical-service-upgrades). That work most often takes FPL, a permit and an inspection. We'll explain each step. In condos, the HOA takes care of gear for the whole building.
 
 ## Generators for an island home
 
-When storms come, barrier islands feel it first. The Your Observer reported that about 80% of FPL's Sarasota County customers lost power at Milton's peak. A generator plan protects a full-time home, and for seasonal owners it helps keep a closed-up house from heat and humidity during an outage.
+When storms come, barrier islands feel it first. About 80% of FPL's Sarasota County customers lost power at Milton's peak. The Your Observer reported that. A generator plan keeps a full-time home safe. It helps part-year owners, too. With no power, it keeps a closed-up house from heat and damp.
 
-We do [generator installation and hookups](/services/generator-installation). We'll talk through a portable hookup with an interlock or inlet box or a standby generator, and whether your lot, your building rules and your panel suit either one.
+We do [generator installation and hookups](/services/generator-installation). We'll talk about a portable hookup with an interlock or inlet box. Or we'll talk about a standby generator. We'll look at your lot, your building rules and your panel. Then we'll see if one of them fits.
 
 ## EV chargers on the key
 
-Many Longboat Key homeowners drive electric. A Level 2 charger on a dedicated circuit in the garage is the usual setup. We'll check your panel's capacity first. See our [EV charger installation](/services/ev-charger-installation).
+Lots of homeowners on the key drive electric. The usual setup is a Level 2 charger in the garage. It runs on its own circuit. We'll check how much your panel can hold first. See our [EV charger installation](/services/ev-charger-installation) page.
 
 ## Condo lighting, fixtures and repairs
 
-A lot of Longboat Key work happens inside units: new pendants over the island, under-cabinet lights, lit bathroom mirrors, ceiling fans and outlets. Outside single-family homes, we replace salt-worn fixtures and outlets and install flood, motion and dock lighting. See our [lighting and general electrical work](/services/general-electrical).
+Lots of our work here happens inside units. We hang new pendants over the island. We put in under-cabinet lights and lit bath mirrors. We do ceiling fans and outlets. Outside houses, we swap salt-worn lights and outlets. We put in flood, motion and dock lights. See our [lighting and general electrical work](/services/general-electrical).
 
 ## Looking after a home you're not always in
 
-Seasonal homes on Longboat Key have their own electrical habits. A house closed up for the summer still runs its air conditioning or dehumidifier, its fridge and maybe a pool pump, all while nobody's there to notice a tripped breaker or a failing outdoor outlet. A small problem can sit for months.
+Part-year homes here have their own needs. A house closed for the summer still runs its AC or dehumidifier. It runs its fridge. It may run a pool pump. And no one is there to see a tripped breaker. No one sees an outdoor outlet go bad. A small problem can sit for months.
 
-If you split your year, a walk-through before you leave and again when you return can catch the things that tend to go wrong: corroded outdoor outlets, a GFCI that tripped in a storm, lights on timers that stopped working, or a panel breaker that's running warm. We'll test what matters, tell you what we found and fix what's needed with your OK.
+Do you split your year? A walk-through before you leave can help. So can one when you come back. It can catch the things that tend to go wrong. That means rusted outdoor outlets. It means a GFCI that tripped in a storm. It means timer lights that quit. It means a panel breaker that runs warm. We'll test what counts. We'll tell you what we found. Then we'll fix what's needed with your OK.
 
-In condos, the same thinking applies on a smaller scale. A unit's panel, outlets and lighting are yours to look after, while the building's main equipment belongs to the association. We'll keep that line clear and work with your manager when a job touches both, so nothing falls between the cracks.
+In condos, the same idea works on a smaller scale. A unit's panel, outlets and lights are yours to care for. The building's main gear belongs to the HOA. We'll keep that line clear. We'll work with your manager when a job touches both. That way nothing falls through the cracks.
 
 ## Electrician services on Longboat Key, FL
 
-If you need an electrician on Longboat Key, FL, we'll explain what we find and give you options before any work starts. We're a family-owned business, and reviewers say we're professional, friendly and respectful of their homes.
+Need an electrician on Longboat Key, FL? We'll tell you what we find. We'll give you choices before any work starts. We're a family-owned shop. Reviewers say we're professional and friendly. They say we treat their homes with respect.
 
-Call (941) 303-8839 or send a request through our [quote form](/#quote).
+Call (941) 303-8839. Or send a note through our [quote form](/#quote).
 
 ### Electrical services we provide on Longboat Key
 
-- Panel replacement and upgrades
-- Service upgrades and meter can replacement
+- New panels and panel upgrades
+- Service upgrades and new meter cans
 - Generator hookups with an interlock or inlet box
-- Standby generator installation (electrical side) for single-family homes
-- Level 2 EV charger installation
-- Condo unit lighting, pendants and lit mirrors
-- Under-cabinet and accent lighting
+- Standby generator installs (electrical side) for houses
+- Level 2 EV charger installs
+- Condo lights, pendants and lit mirrors
+- Under-cabinet lights and accent lights
 - Ceiling fans, outlets and switches
-- Salt-resistant outdoor and dock lighting
-- Troubleshooting and repairs
+- Outdoor and dock lights made to stand up to salt
+- Finding problems and fixing them
 
 ### Serving Longboat Key and nearby towns
 
-We also work on [Siesta Key](/locations/siesta-key), in [Sarasota](/locations/sarasota) and in [Bradenton](/locations/bradenton), plus Lakewood Ranch, Osprey, Venice and the rest of our service area.
+We also work on [Siesta Key](/locations/siesta-key), in [Sarasota](/locations/sarasota) and in [Bradenton](/locations/bradenton). We cover Lakewood Ranch, Osprey and Venice, too.

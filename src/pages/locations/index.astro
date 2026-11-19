@@ -10,14 +10,14 @@ import { site } from '../../lib/site';
 const locations = await getLocations();
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/locations' }];
 ---
-<Base title="Service Areas: Venice to Punta Gorda | Fins Electric" description="Fins Electric is a family-owned electrician based in Venice, FL, serving Sarasota, Bradenton, North Port, Englewood, Port Charlotte, Punta Gorda and the keys." image="/images/team/owner-at-open-van-waterfront.jpg" imageAlt="The Fins Electric owner at his open work van on the Venice waterfront" jsonLd={[breadcrumbSchema(crumbs)]}>
-  <PageHero heading="Where we *work*" kicker="Service areas" lede={`Based in Venice and working across ${site.business.regionLabel}. Pick your town to see what we see there most.`} crumbs={crumbs} where="areas_hero" photo={{ src: '/images/team/owner-at-open-van-waterfront.jpg', alt: 'The Fins Electric owner at the open back of his stocked work van, water and docks behind him', position: '50% 45%' }} />
+<Base title="Service Areas: Venice to Punta Gorda | Fins Electric" description="Fins Electric is a family-owned electrician in Venice, FL. We also serve Sarasota, Bradenton, North Port, Englewood, Port Charlotte, Punta Gorda and the keys." image="/images/team/owner-at-open-van-waterfront.jpg" imageAlt="The Fins Electric owner at his open work van on the Venice waterfront" jsonLd={[breadcrumbSchema(crumbs)]}>
+  <PageHero heading="Where we *work*" kicker="Service areas" lede={`We're based in Venice. We work across ${site.business.regionLabel}. Pick your town to see what we see there most.`} crumbs={crumbs} where="areas_hero" photo={{ src: '/images/team/owner-at-open-van-waterfront.jpg', alt: 'The Fins Electric owner at his work van by the water', position: '50% 45%' }} />
   <section class="band alu lt" aria-labelledby="towns-h">
     <div class="wrap">
       <div class="sec-head" data-reveal><p class="tape">Ten towns</p><h2 id="towns-h">Based in Venice. <span class="thin">Out across three counties.</span></h2></div>
       <ul class="town-cards" data-stagger>
         {locations.map((l) => (
-          <li><a href={`/locations/${l.id}`} data-glare><small>{l.data.county}</small><b>{l.data.name}</b><span>{l.data.summary}</span><em>Electrician in {l.data.name} →</em></a></li>
+          <li><a href={`/locations/${l.id}`} data-glare><small>{l.data.county}</small><b>{l.data.name}</b><span>{l.data.summary}</span><em>Our work in {l.data.name} →</em></a></li>
         ))}
       </ul>
       <p class="also">Also nearby: {site.business.alsoServing.join(', ')}.</p>

@@ -28,9 +28,9 @@ const jsonLd = d.noindex ? [] : [breadcrumbSchema(crumbs), ...(d.faqs.length ? [
 const legal = d.layout === 'legal';
 // Every page but the legal ones gets a real photo beside its heading.
 const SIDE: Record<string, { src: string; alt: string; position?: string }> = {
-  reviews: { src: '/images/work/ring-pendant-staircase.jpg', alt: 'Stacked LED ring pendant above a staircase, with the electrician at the railing', position: '60% 40%' },
-  contact: { src: '/images/team/owner-at-open-van-tall.jpg', alt: 'The owner standing at the open back of the Fins Electric van, shelves of parts and tools behind him', position: '50% 30%' },
-  thanks: { src: '/images/family/father-and-son-waterfront.jpg', alt: 'Father in a Fins Electric shirt watching his young son climb the rocks by the water', position: '50% 40%' },
+  reviews: { src: '/images/work/ring-pendant-staircase.jpg', alt: 'LED ring light over a staircase, with our electrician at the rail', position: '60% 40%' },
+  contact: { src: '/images/team/owner-at-open-van-tall.jpg', alt: 'The owner at the back of the Fins Electric van, full of parts', position: '50% 30%' },
+  thanks: { src: '/images/family/father-and-son-waterfront.jpg', alt: 'A dad in a Fins Electric shirt and his son by the water', position: '50% 40%' },
 };
 const photo = d.layout === 'about' && d.image ? { src: d.image, alt: d.imageAlt!, position: '50% 45%' } : SIDE[d.layout];
 const locations = d.layout === 'contact' ? await getLocations() : [];
@@ -48,7 +48,7 @@ const locations = d.layout === 'contact' ? await getLocations() : [];
           <div class="sec-head" data-reveal><p class="tape">Three ways</p><h2 id="ways-h">Call, book online <span class="thin">or send a request.</span></h2></div>
           <div class="ways" data-stagger>
             <a class="way" href={tel} data-cta="contact_way" data-glare><Icon name="phone" size={30} /><b>Call</b><span class="nowrap way-big">{site.business.phone}</span><small>{hoursText}</small></a>
-            <a class="way" href={site.booking.jobberUrl} rel="noopener" data-book="contact_way" data-glare><Icon name="calendar" size={30} /><b>{site.booking.label}</b><span class="way-big">Book online</span><small>Pick the service and a time that suits you</small></a>
+            <a class="way" href={site.booking.jobberUrl} rel="noopener" data-book="contact_way" data-glare><Icon name="calendar" size={30} /><b>{site.booking.label}</b><span class="way-big">Book online</span><small>Pick a service and a time</small></a>
             <a class="way" href="#quote" data-glare><Icon name="chat" size={30} /><b>{site.cta.label}</b><span class="way-big">Quick form</span><small>Name and number to start; we call you back</small></a>
           </div>
           <p class="also">Areas we cover: {locations.map((l, i) => <>{i > 0 && ', '}<a href={`/locations/${l.id}`}>{l.data.name}</a></>)}.</p>

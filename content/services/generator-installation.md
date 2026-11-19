@@ -1,11 +1,11 @@
 ---
 title: "Generator Installation & Hookups in Venice, FL"
-description: "Standby generator installation and portable generator hookups in Venice, FL: transfer switch, interlock or inlet box. Family-owned and local."
+description: "Generator installation and hookups in Venice, FL. We put in standby units. We can hook up the one you own, with a safe switch. We are family-owned and local."
 name: "Generator Installation & Hookups"
 navLabel: "Generators"
 heading: "Home Generator Installation and Hookups in Venice, FL"
 kicker: "Focus service · Generators"
-summary: "Standby generators installed with an automatic transfer switch, or a safe hookup for your portable through an interlock or inlet box, planned around what you need running."
+summary: "We put in standby units that switch on by themselves. Or we safely hook up your portable. We plan for what you need on."
 order: 3
 diagram: "generator"
 heroMode: "diagram"
@@ -13,98 +13,98 @@ photosWanted: "Generator jobs: standby unit on its pad, transfer switch or inter
 updatedAt: 2026-11-03
 highlights:
   - title: "Standby or portable hookup"
-    text: "A standby unit starts on its own. A portable hookup uses the generator you already own. We install both and explain the difference so you can choose."
+    text: "A standby unit starts on its own. A portable hookup uses the generator you have now. We put in both. We tell you how they differ so you can choose."
   - title: "Sized to what matters"
-    text: "We start with what you want running in an outage, like the fridge, the AC, a well pump or medical equipment."
+    text: "We start with what you want on in an outage. It may be the fridge, the AC or a well pump. It may be medical gear."
   - title: "Plan before the season"
     text: "Hurricane season runs June 1 to November 30. February to May is the calm time to plan a generator."
 gallery: []
 faqs:
-  - question: "What is the difference between a standby generator and a portable generator hookup?"
-    answer: "A standby generator sits outside on a pad, runs on natural gas or propane, and starts on its own through an automatic transfer switch when the power goes out. A portable hookup lets you plug the generator you already own into an inlet box, with an interlock or transfer switch at the panel, and you start and switch it over yourself."
+  - question: "How is a standby unit different from a portable hookup?"
+    answer: "A standby generator sits outside on a pad. It runs on natural gas or propane. When the power goes out, it starts on its own. A switch at your home moves you over to it. A portable hookup works with the generator you have now. You plug it into a box on the outside wall. A switch or interlock at the panel keeps it safe. You start it and switch it over yourself."
   - question: "Can I just plug my generator into a dryer outlet?"
-    answer: "No. Backfeeding through an outlet with a homemade cord can send power back onto the utility lines, which can injure line workers and damage your home's wiring. An interlock kit or transfer switch with a proper inlet box is the safe way to connect."
+    answer: "No. A homemade cord can send power back onto the lines. That can hurt line workers. It can also harm your home's wiring. Use an interlock kit or transfer switch. Pair it with the right inlet box. That is the safe way."
   - question: "What size generator do I need?"
-    answer: "It depends on what you want to run. Some people only want the fridge, a few lights and fans. Others want central air, a well pump or medical equipment. We start with that list and work out the load from there. Call us at (941) 303-8839 to talk it through."
+    answer: "It depends on what you want to run. Some people just want the fridge, a few lights and fans. Others want central air, a well pump or medical gear. We start with that list. Then we figure out the load. Call us at (941) 303-8839 to talk it through."
   - question: "Does a generator need a permit?"
-    answer: "Generator installs and hookups usually need a permit and an inspection. Charlotte County, for example, asks for load calculations and a one-line diagram for a residential generator permit, and North Port publishes a generator permit checklist. We'll explain what your job needs."
-  - question: "Do you handle the gas line for a standby generator?"
-    answer: "The gas side, natural gas or propane, is separate plumbing work done by a licensed gas contractor. We focus on the electrical side and will explain how the two fit together for your home."
+    answer: "Most generator installs and hookups need a permit and an inspection. Charlotte County asks for load math for a home permit. It also wants a one-line drawing. And the city of North Port posts a permit checklist. We'll tell you what your job needs."
+  - question: "Do you do the gas line for a standby generator?"
+    answer: "The gas side may be natural gas or propane. A licensed gas contractor does that work. It is separate from ours. We focus on the electrical side. We'll tell you how the two fit together for your home."
 ---
 
-After a big storm, the question we hear most is simple: how do I keep my home running next time the power goes out? A generator is the answer for a lot of families in Southwest Florida, but there is more than one way to set it up. We're a family-owned electrician in Venice, and we help you choose the right setup for your home and connect it safely.
+After a big storm, we hear one question most. How do I keep my home going when the power goes out? For lots of families here, a generator is the answer. But there is more than one way to set it up. We're a family-owned electrician in Venice. We help you pick the right setup for your home. Then we hook it up safely.
 
-## Why so many local homes are planning for one
+## Why so many homes here plan for one
 
-Outages here are not rare events. When Hurricane Milton came through in October 2024, about 80% of FPL's Sarasota County customers lost power at the peak, according to Your Observer. During Hurricane Ian in 2022, about 88% of FPL's Charlotte County customers lost power, as reported by Florida Politics. Most homes got power back within days, but days without air conditioning, a fridge or a well pump are hard on any family.
+Outages here are not rare. Hurricane Milton came through in October 2024. At the peak, about 80% of FPL's Sarasota County users lost power. That is from Your Observer. In 2022, Hurricane Ian hit. About 88% of FPL's Charlotte County users lost power. Florida Politics reported that. Most homes got power back within days. But days without AC, a fridge or a well pump are hard on a family.
 
-We don't think fear sells generators, and we won't try. A generator is a planning decision, like a roof or hurricane shutters. The best time to make it is when the weather is calm.
+We don't think fear should sell generators. We won't try that. A generator is a plan, like a roof or storm shutters. The best time to make it is when the weather is calm.
 
-## Two ways to connect a generator
+## Two ways to hook up a generator
 
 ### A standby (whole house) generator
 
-A standby generator sits outside on a pad and runs on natural gas or propane. When the power goes out, an **automatic transfer switch** senses it, starts the generator and moves your home over. When utility power returns, it switches back and shuts the generator down. You don't have to be home.
+A standby generator sits outside on a pad. It runs on natural gas or propane. When the power goes out, an **automatic transfer switch** senses it. It starts the generator. It moves your home over to it. When the power comes back, it switches back. Then it shuts the generator off. You don't have to be home.
 
-Standby units can be sized to run the whole house or a chosen set of circuits. They cost more and take more planning, but they are the "set it and forget it" option. We work with **Generac** and **Kohler** standby generators.
+A standby unit can be sized to run the whole house. Or it can run just the circuits you pick. It costs more and takes more planning. But it is the "set it and forget it" choice. We work with **Generac** and **Kohler** standby generators.
 
 ### A portable generator hookup
 
-If you already own a portable generator, or want one, a proper hookup lets you use it safely to power chosen circuits:
+Do you have a portable generator, or want one? The right hookup lets you use it safely. It can power the circuits you pick:
 
-- An **inlet box** is mounted outside, so you plug the generator in with one heavy cord instead of running extension cords through a window.
-- An **interlock kit** at your panel, or a **manual transfer switch**, makes sure the main breaker is off before the generator can feed the house.
+- An **inlet box** goes on the outside wall. You plug the generator in with one heavy cord. No more extension cords through a window.
+- An **interlock kit** at your panel does a key job. So does a **manual transfer switch**. Either one keeps the main breaker off while you use it.
 
-You start the generator and flip the switch-over yourself. It is simpler and less expensive than a standby system, and for many homes it covers what matters: the fridge, lights, fans, and sometimes a smaller air conditioner.
+You start the generator and flip the switch yourself. It is simpler than a standby unit. It costs less, too. For lots of homes, it covers what matters. That is the fridge, lights and fans. Sometimes it is a small AC, too.
 
-## Never backfeed through an outlet
+## Never plug a generator into an outlet
 
-Some people plug a generator into a dryer outlet with a homemade double-male cord. Please don't. It can send power back out onto the utility lines, where it can hurt line workers who think the lines are dead, and it can damage your wiring when utility power comes back. An interlock or transfer switch with an inlet box exists to make that impossible.
+Some people plug a generator into a dryer outlet. They use a homemade cord with two plug ends. Please don't. It can send power back out onto the power lines. That can hurt line workers who think the lines are dead. It can also harm your wiring when the power comes back. An interlock or transfer switch with an inlet box stops that.
 
-## Sizing: start with what you need running
+## Sizing: start with what you need to keep on
 
 We don't start with a generator size. We start with a list:
 
 - The fridge and freezer
 - Lights, fans and outlets in the rooms you use
-- Central air conditioning or a window unit
+- Central AC or a window unit
 - A well pump or septic pump
-- Medical equipment such as oxygen concentrators
+- Medical gear like oxygen machines
 - A pool pump, garage door or home office
 
-From that list we work out the load, and from the load we can talk sensibly about what kind of generator and connection fits. Your panel matters too. If it is full or outdated, an [electrical panel upgrade](/services/electrical-panel-upgrades) may make the generator connection cleaner and safer.
+From that list, we figure out the load. Then we can talk about what kind of unit and hookup fits. Your panel matters, too. It may be full or old. Then a [panel upgrade](/services/electrical-panel-upgrades) may make the hookup cleaner and safer.
 
-## Fuel, permits and the other pieces
+## Fuel, permits and the other parts
 
-- **Fuel.** Standby generators run on natural gas or propane. The gas side is separate plumbing work done by a licensed gas contractor. We focus on the electrical side and explain how the two fit together.
-- **Permits.** Generator installs and hookups usually need a permit and an inspection. Requirements vary by area. Charlotte County, for example, asks for load calculations and a one-line diagram for a residential generator permit, and North Port publishes a generator permit checklist. We'll explain what your job needs.
-- **Sales tax.** Since August 1, 2025, Florida has a permanent sales-tax exemption for portable generators up to a set size. That exemption is for portable units. It is not listed for standby generators, so don't count on it there.
+- **Fuel.** Standby generators run on natural gas or propane. A licensed gas contractor does the gas side. That work is separate from ours. We focus on the electrical side. We tell you how the two fit together.
+- **Permits.** Most generator installs and hookups need a permit and an inspection. The rules change from place to place. Charlotte County asks for load math for a home permit. It also wants a one-line drawing. And the city of North Port posts a permit checklist. We'll tell you what your job needs.
+- **Sales tax.** Florida has a lasting sales-tax break for portable generators. It is for units up to a set size. It started August 1, 2025. It is not listed for standby generators. So don't count on it there.
 
 ## When to plan
 
-Hurricane season runs June 1 to November 30. February through May is the calm window: there is time to decide, permit and install before the busy months, and you aren't making a big decision with a storm on the forecast. If you are reading this in the middle of the season, it is still worth starting the conversation.
+Hurricane season runs June 1 to November 30. February through May is the calm time. There is time to decide and get a permit. There is time to put it in before the busy months. You don't have to make a big choice with a storm coming. Are you reading this in the middle of the season? It is still worth starting the talk.
 
-## Why homeowners call Fins Electric
+## Why people call Fins Electric
 
-We're a small, family-owned business in Venice, and we live with the same storms you do. You deal directly with the people doing the work, and our Google reviewers mention clear explanations of options and pricing. We'll give you straight answers about standby versus portable and what makes sense for your home. Call us, or [send us your details online](/#quote).
+We're a small, family-owned business in Venice. We live with the same storms you do. You deal right with the people doing the work. Our Google reviewers say we explain choices and prices clearly. We'll give you straight answers about standby or portable. We'll tell you what makes sense for your home. Call us, or [send us your details online](/#quote).
 
 ## Generator installation in Venice, FL and nearby
 
-We help homeowners across [Venice](/locations/venice), [North Port](/locations/north-port) and [Port Charlotte](/locations/port-charlotte) plan and connect home generators, from a simple inlet box and interlock for a portable unit to the electrical side of a standby (whole house) generator with an automatic transfer switch. Every home starts with the same question: what do you need to keep running when the power goes out?
+We help people plan and hook up home generators. We work all over [Venice](/locations/venice), [North Port](/locations/north-port) and [Port Charlotte](/locations/port-charlotte). It may be an inlet box and interlock for a portable unit. Or it may be the wiring for a standby (whole house) unit. That comes with an automatic transfer switch. Each home starts with the same question. What do you need to keep on when the power goes out?
 
-Generators connect through your panel, so we look at the panel and service at the same time. If your home is also adding an [EV charger](/services/ev-charger-installation), we plan both loads together so the panel isn't overloaded later.
+Your generator hooks up through your panel. So we look at the panel and service at the same time. Is your home also adding an [EV charger](/services/ev-charger-installation)? Then we plan both loads together. That way the panel won't get overloaded later.
 
-### Generator services people ask us about
+### Generator work people ask us about
 
 - Whole house generator installation (electrical side)
-- Standby generator with an automatic transfer switch
-- Generator hookup for a portable generator
-- Generator interlock kit installation
-- Generator inlet box installation
-- Manual transfer switch installation
+- Standby generators with an automatic transfer switch
+- Hookups for a portable generator
+- Generator interlock kits
+- Generator inlet boxes
+- Manual transfer switches
 - Generator sizing and load planning
-- Panel upgrades for a generator connection
+- Panel upgrades for a generator hookup
 
 ### Areas we serve
 
-Fins Electric serves homeowners and businesses in Venice, Sarasota, Bradenton, Lakewood Ranch, North Port, Englewood, Port Charlotte, Punta Gorda, Siesta Key and Longboat Key, plus Nokomis, Osprey and South Venice. Call (941) 303-8839, to start planning.
+Fins Electric serves homes and businesses all over the area. We work in Venice, Sarasota, Bradenton, Lakewood Ranch and North Port. We work in Englewood, Port Charlotte, Punta Gorda, Siesta Key and Longboat Key. We also serve Nokomis, Osprey and South Venice. Call (941) 303-8839 to start planning.

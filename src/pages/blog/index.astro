@@ -13,8 +13,8 @@ const posts = await getPosts();
 const services = await getServices();
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Electrical tips', path: '/blog' }];
 ---
-<Base title="Electrical Tips for SW Florida Homes | Fins Electric" description="Plain-English electrical tips for Southwest Florida homeowners on panels, service upgrades, generators and EV chargers from a family-owned Venice electrician." noindex={posts.length === 0} jsonLd={[breadcrumbSchema(crumbs)]}>
-  <PageHero heading="Electrical tips, in *plain English*" kicker="Tips & guides" lede="Short, practical guides for Southwest Florida homes: panels, meters, generators, EV chargers and the everyday stuff." crumbs={crumbs} where="blog_hero" photo={{ src: '/images/work/panel-breakers-hands.jpg', alt: 'Hands working along a row of breakers in an open panel', position: '50% 40%' }} />
+<Base title="Electrical Tips for SW Florida Homes | Fins Electric" description="Easy electrical tips for Southwest Florida homes. Read about panels, meters, EV chargers and generators. From a family-owned shop in Venice." noindex={posts.length === 0} jsonLd={[breadcrumbSchema(crumbs)]}>
+  <PageHero heading="Electrical tips, in *plain English*" kicker="Tips & guides" lede="Short, useful guides for Southwest Florida homes. Panels, meters, generators, EV chargers and the everyday stuff." crumbs={crumbs} where="blog_hero" photo={{ src: '/images/work/panel-breakers-hands.jpg', alt: 'Hands working along a row of breakers in an open panel', position: '50% 40%' }} />
   <section class="band paper lt" aria-label="Articles">
     <div class="wrap">
       {posts.length === 0 ? (

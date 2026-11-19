@@ -7,7 +7,7 @@ interface Props { focus?: 'panel' | 'service' | 'generator' | 'ev' | 'circuits' 
 const { focus = 'all', animate = true, legend = true, id = 'power-path', caption, mini = false } = Astro.props;
 const steps = [
   { n: 1, key: 'service', title: "FPL's line", text: 'The utility owns the line and the meter.', href: '/services/electrical-service-upgrades', link: 'Service upgrades' },
-  { n: 2, key: 'service', title: 'Meter can & mast', text: 'Yours to keep sound; storms and salt air wear them.', href: '/services/electrical-service-upgrades', link: 'Meter & mast work' },
+  { n: 2, key: 'service', title: 'Meter can & mast', text: 'These are yours to keep in good shape. Storms and salt air wear them.', href: '/services/electrical-service-upgrades', link: 'Meter & mast work' },
   { n: 3, key: 'panel', title: 'The panel', text: 'Every circuit, charger and generator runs through it.', href: '/services/electrical-panel-upgrades', link: 'Panel upgrades' },
   { n: 4, key: 'circuits', title: 'Lights & circuits', text: 'Fixtures, fans, outlets, wiring and repairs.', href: '/services/general-electrical', link: 'Lighting & repairs' },
   { n: 5, key: 'ev', title: 'EV charger', text: 'A dedicated 240-volt circuit, sized to your panel.', href: '/services/ev-charger-installation', link: 'EV chargers' },
@@ -17,7 +17,7 @@ const hot = (key: string) => (focus === 'all' ? key === 'panel' : key === focus)
 ---
 <figure class:list={['pp', animate && 'pp-anim', mini && 'pp--mini']} id={id} data-focus={focus} data-pp>
   <svg class="pp-svg" viewBox="0 0 800 380" role="img" aria-labelledby={`${id}-t`}>
-    <title id={`${id}-t`}>Drawing of how power reaches a home: the utility line, the meter, the electrical panel, then the lights and circuits, an EV charger and a generator through a transfer switch.</title>
+    <title id={`${id}-t`}>How power gets to a home. It runs from the power line to the meter, then the panel. From the panel it goes to lights, an EV charger and a generator switch.</title>
     <path class="pp-house" d="M160 340V158L330 66l170 92v182" />
     <path class="pp-ground" d="M20 340H780" />
     <g class="pp-node n-service">

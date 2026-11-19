@@ -62,7 +62,7 @@ const proof = ['/images/work/panel-breakers-hands.jpg', '/images/work/crystal-fi
     <div class="wrap">
       <div class="sec-head sec-head--split">
         <div data-reveal><p class="tape">Recent work</p><h2 id="work-h">Clean panels. Finished fixtures. <span class="thin">Real jobs.</span></h2></div>
-        <p class="sec-aside" data-reveal>Every photo here is our own: panels, meters, lighting, and the family who runs the business.</p>
+        <p class="sec-aside" data-reveal>Every photo here is ours. You'll see panels, meters and lights. You'll also see the family who runs the business.</p>
       </div>
     </div>
     <Carousel items={d.gallery} />
@@ -84,7 +84,7 @@ const proof = ['/images/work/panel-breakers-hands.jpg', '/images/work/crystal-fi
     <div class="wrap">
       <div class="sec-head sec-head--split">
         <div data-reveal><p class="tape">Circuits we run</p><h2 id="svc-h">Built around the panel. <span class="thin">One family on every circuit.</span></h2></div>
-        <p class="sec-aside" data-reveal>Most of our calls start with the same question: can my panel handle it? So that's where we start too.</p>
+        <p class="sec-aside" data-reveal>Most calls start with one question. Can my panel handle it? So that's where we start too.</p>
       </div>
       <Circuits />
       <CtaRow where="services" quote="#quote" />
@@ -96,7 +96,7 @@ const proof = ['/images/work/panel-breakers-hands.jpg', '/images/work/crystal-fi
     <div class="wrap">
       <div class="sec-head sec-head--split">
         <div data-reveal><p class="tape">How power reaches your home</p><h2 id="pp-h">Everything runs <span class="thin">through the panel.</span></h2></div>
-        <p class="sec-aside" data-reveal>Chargers, generators and new circuits all land in the same box. That's why we look at the panel first and tell you plainly what it can take.</p>
+        <p class="sec-aside" data-reveal>Chargers, generators and new circuits all land in the same box. So we look at the panel first. Then we tell you plainly what it can take.</p>
       </div>
       <PowerPath />
       <CtaRow where="power_path" tone="light" quote="#quote" />
@@ -105,13 +105,13 @@ const proof = ['/images/work/panel-breakers-hands.jpg', '/images/work/crystal-fi
 
   <!-- FAMILY: full-bleed, full-colour -->
   <section class="family" id="family" aria-labelledby="fam-h">
-    <div class="family-bg"><Photo src="/images/family/family-holding-hands-waterfront.jpg" alt="The Fins Electric family, parents and two young children, walking hand in hand toward the water" sizes="100vw" /></div>
+    <div class="family-bg"><Photo src="/images/family/family-holding-hands-waterfront.jpg" alt="The Fins Electric family walking hand in hand toward the water" sizes="100vw" /></div>
     <div class="family-in">
       <div class="family-card" data-stagger>
         <p class="tape tape--dark">Family-owned in Venice</p>
         <h2 id="fam-h">The name on the van <span class="thin">is the family in this picture.</span></h2>
-        <p>Fins Electric is a family business from Venice. When you call, you deal directly with the owner: the person who looks at your panel, explains your options and is there on the job.</p>
-        <p>That's what our Google reviewers keep mentioning: on time, clean, friendly, and clear about the choices and what each one costs.</p>
+        <p>We're Fins Electric, a family business from Venice. When you call, you talk right to the owner. He looks at your panel. He explains your choices. He is there on the job, too.</p>
+        <p>Our Google reviewers say it again and again. We are on time, clean and friendly. We are clear about the choices and what each one costs.</p>
         <a class="textlink" href="/about">Meet the family behind Fins →</a>
         <p class="fin-note"><FinMark size={34} waves={false} /> Why a fin? Venice is the Shark Tooth Capital of the World.</p>
       </div>
@@ -124,7 +124,7 @@ const proof = ['/images/work/panel-breakers-hands.jpg', '/images/work/crystal-fi
       <div class="sec-head" data-reveal>
         <p class="tape">Where we work</p>
         <h2 id="areas-h">Based in Venice. <span class="thin">Out across three counties.</span></h2>
-        <p class="muted">{site.business.regionLabel}, plus {site.business.alsoServing.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Pick your town to see what we see there most.</p>
+        <p class="muted">{site.business.regionLabel}, plus {site.business.alsoServing.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Pick your town.</p>
       </div>
       <ul class="towns" data-stagger>
         {locations.map((l) => (
