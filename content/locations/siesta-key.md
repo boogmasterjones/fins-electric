@@ -1,6 +1,6 @@
 ---
 title: "Electrician on Siesta Key, FL | Fins Electric"
-description: "Need an electrician on Siesta Key? Salt air is hard on meters and panels. We fix them. We add EV chargers, lights and generator hookups. Family-owned, from Venice."
+description: "Need an electrician on Siesta Key? Salt air hurts meters and panels. We fix them. We add EV chargers, lights and generator hookups. Family-owned in Venice."
 name: "Siesta Key"
 city: "Siesta Key"
 region: "FL"

@@ -42,7 +42,7 @@ const steps = [
   { t: 'We test and clean up.', s: 'Everything is back on, and nothing is left behind.' },
 ];
 ---
-<Base title={d.title} description={d.description} image={d.image} imageAlt={d.imageAlt} jsonLd={jsonLd}>
+<Base title={d.title} description={d.description} image={d.image} imageAlt={d.imageAlt} jsonLd={jsonLd} heroImage={photoHero?.src}>
   <PageHero heading={d.heading} kicker={d.kicker} lede={d.summary} crumbs={crumbs} photo={photoHero} where="service_hero" quote="#quote">
     {!photoHero && <div slot="side" class="diagram-card"><PowerPath focus={d.diagram} legend={false} id="pp-hero" caption="Where it sits in your home's power path" mini /></div>}
   </PageHero>

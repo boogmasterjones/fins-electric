@@ -1,6 +1,6 @@
 ---
 title: "Electrician on Longboat Key, FL | Fins Electric"
-description: "Need an electrician on Longboat Key? Salt air wears out meters and panels. We fix them. We add EV chargers, lights and generator hookups. Family-owned, from Venice."
+description: "Need an electrician on Longboat Key? Salt air hurts meters and panels. We fix them. We add EV chargers, lights and generator hookups. Family-owned in Venice."
 name: "Longboat Key"
 city: "Longboat Key"
 region: "FL"

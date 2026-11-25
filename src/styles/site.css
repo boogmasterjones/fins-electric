@@ -497,6 +497,7 @@ p { margin: 0 0 1em; }
 .ftr { position: relative; overflow: hidden; padding: 84px 0 40px; color: var(--body-d); background: var(--brush), linear-gradient(180deg, #151d26, #0b1016); background-size: 400px 400px, auto; background-blend-mode: soft-light, normal; border-top: 1px solid rgba(159, 181, 202, .12); }
 .ftr-top { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 40px; flex-wrap: wrap; padding-bottom: 52px; margin-bottom: 44px; border-bottom: 1px solid var(--line-d); }
 .ftr-top .muted { margin: 18px 0 0; }
+.ftr-top .ftr-stars { display: inline-flex; align-items: center; min-height: 44px; }
 .ftr-call { text-align: right; }
 .ftr-call .bigphone { margin: 0 0 18px; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem); }
 .ftr-call .btns { justify-content: flex-end; }

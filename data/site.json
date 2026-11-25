@@ -2,7 +2,7 @@
   "site": {
     "url": "https://finselectric.com",
     "locale": "en-US",
-    "stage": "build",
+    "stage": "live",
     "gaMeasurementId": "G-3D07N0NQB4",
     "googleSiteVerification": "",
     "defaultOgImage": "/images/team/owner-at-open-van-waterfront.jpg"
@@ -58,7 +58,7 @@
   "leads": {
     "formName": "quote-request",
     "hubertClientId": "51ab2d6b-73aa-4392-8d61-e9ec1c7fedb9",
-    "clientInbox": ""
+    "clientInbox": "finselectric@gmail.com"
   },
   "cta": {
     "label": "Request a quote",

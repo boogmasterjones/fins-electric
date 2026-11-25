@@ -6,10 +6,14 @@ import Footer from '../components/Footer.astro';
 import { getLocations, getServices } from '../lib/content';
 import { canonicalUrl, site, tel } from '../lib/site';
 import { businessSchema, serializeJsonLd } from '../lib/schema';
-import { imageInfo } from '../lib/images';
+import { imageInfo, webpSrcset } from '../lib/images';
 
-interface Props { title: string; description: string; image?: string; imageAlt?: string; noindex?: boolean; ogType?: 'website' | 'article'; jsonLd?: Record<string, unknown>[]; bodyClass?: string; preload?: string }
-const { title, description, image, imageAlt, noindex = false, ogType = 'website', jsonLd = [], bodyClass, preload } = Astro.props;
+interface Props { title: string; description: string; image?: string; imageAlt?: string; noindex?: boolean; ogType?: 'website' | 'article'; jsonLd?: Record<string, unknown>[]; bodyClass?: string; preload?: string; heroImage?: string }
+const { title, description, image, imageAlt, noindex = false, ogType = 'website', jsonLd = [], bodyClass, preload, heroImage } = Astro.props;
+// A page whose largest first-screen element is a hero photo preloads it with the same srcset/sizes as PageHero, so a phone
+// fetches the right width from the head instead of finding the <picture> deep in the page (PageSpeed LCP, 2026-11-24).
+const heroInfo = heroImage ? await imageInfo(heroImage) : null;
+const heroSet = heroInfo ? webpSrcset(heroInfo) : undefined;
 const canonical = canonicalUrl(Astro.url.pathname);
 const ogPath = image ?? site.site.defaultOgImage;
 const ogImage = `${site.site.url}${ogPath}`;
@@ -48,6 +52,7 @@ const business = businessSchema(locations.map((l) => `${l.data.city}, ${l.data.r
     <meta name="twitter:image" content={ogImage} />
     <link rel="preload" href="/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+    {heroSet && <link rel="preload" as="image" type="image/webp" imagesrcset={heroSet} imagesizes="(max-width: 960px) 92vw, 560px" fetchpriority="high" />}
     <script is:inline type="application/ld+json" set:html={serializeJsonLd(business)} />
     {jsonLd.map((item) => <script is:inline type="application/ld+json" set:html={serializeJsonLd(item)} />)}
     {gaId && <Analytics id={gaId} />}
