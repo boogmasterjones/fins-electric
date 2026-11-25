@@ -20,14 +20,14 @@ A request through this website, or a booking through our online scheduling form,
 
 **What you'll receive:** if you provide your mobile number and check the consent box on our website form, text us first, or reply YES to a text from us, you agree to receive customer care text messages from Fins Electric: callback confirmations, follow-ups on a request you made, appointment reminders, and a review request after a completed job.
 
-- Message frequency varies.
-- Message and data rates may apply.
+- Message frequency may vary.
+- Msg & data rates may apply (standard message and data rates from your carrier).
 - Reply **STOP** to opt out at any time. You will receive one message confirming you have been unsubscribed, and no more messages after that.
 - Reply **HELP** for help, or call (941) 303-8839.
 - Consent to text messages is not a condition of purchase.
 - Carriers are not liable for delayed or undelivered messages.
 
-Our [Privacy Policy](/privacy) explains how we handle your information, including that we do not share your mobile number or your text message consent with third parties for their marketing purposes.
+Our [Privacy Policy](/privacy) explains how we handle your information, including that we never share or sell your mobile number or your text message consent to third parties for their marketing purposes.
 
 ## Website content
 

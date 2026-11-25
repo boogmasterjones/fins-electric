@@ -24,12 +24,12 @@ We use your information to answer your request, give you a quote, schedule and c
 
 If you give us your mobile number and check the consent box on our website form, or text us first, or reply YES to a text from us, we may send you customer care text messages from Fins Electric: callback confirmations, follow-ups on a request you made, appointment reminders, and a review request after a completed job.
 
-- Message frequency varies.
-- Message and data rates may apply.
+- Message frequency may vary.
+- Msg & data rates may apply (standard message and data rates from your carrier).
 - Reply **STOP** at any time to opt out. Reply **HELP** for help, or call (941) 303-8839.
 - Consent to receive text messages is not a condition of purchase.
 
-**We will not share your mobile phone number or your text message consent with third parties or affiliates for their marketing or promotional purposes.** Text messaging originator opt-in data and consent are never shared with third parties, except with the service providers that deliver our messages on our behalf, and only for that purpose.
+**We will never share or sell your mobile phone number or your text message consent to third parties or affiliates for their marketing or promotional purposes.** Text messaging originator opt-in data and consent are never shared with third parties, except with the service providers that deliver our messages on our behalf, and only for that purpose.
 
 ## Sharing
 

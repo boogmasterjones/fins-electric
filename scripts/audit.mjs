@@ -113,7 +113,7 @@ for (const file of walk(DIST)) {
       if (/\bchecked\b/.test(box) || /\brequired\b/.test(box)) errors.push(`${page}: SMS consent must be unchecked and optional`);
       // the legal text is shown in full under the box (sms-legal, since 11-11 for 10DLC review); older markup used a <details>
       const words = text((form.match(/class="qf-consent"[\s\S]*?class="sms-legal"[\s\S]*?<\/p>/) ?? form.match(/class="qf-consent"[\s\S]*?<\/details>/))?.[0] ?? '');
-      for (const need of [site.business.name, /frequency varies/i, /data rates may apply/i, /STOP/, /HELP/, /not share mobile information/i, /not a condition of purchase/i]) {
+      for (const need of [site.business.name, /frequency (varies|may vary)/i, /data rates may apply/i, /STOP/, /HELP/, /not share mobile information/i, /not a condition of purchase/i]) {
         if (!(typeof need === 'string' ? words.includes(need) : need.test(words))) errors.push(`${page}: SMS consent text is missing ${need}`);
       }
       if (!/href="\/privacy"/.test(form) || !/href="\/terms"/.test(form)) errors.push(`${page}: SMS consent must link /privacy and /terms`);
