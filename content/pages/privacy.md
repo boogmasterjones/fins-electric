@@ -22,7 +22,7 @@ We use your information to answer your request, give you a quote, schedule and c
 
 ## Text messages (SMS)
 
-If you give us your mobile number and check the consent box on our website form, or text us first, or reply YES to a text from us, we may send you customer care text messages from Fins Electric: callback confirmations, follow-ups on a request you made, appointment reminders, and a review request after a completed job.
+If you give us your mobile number and check the consent box on our website form, we may send you text messages from Fins Electric. These include customer care messages (callback confirmations and appointment reminders) and marketing messages (follow-ups on your quote request and a review request after a completed job).
 
 - Message frequency may vary.
 - Msg & data rates may apply (standard message and data rates from your carrier).

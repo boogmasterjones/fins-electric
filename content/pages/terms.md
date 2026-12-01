@@ -1,6 +1,6 @@
 ---
 title: "Terms of Service | Fins Electric"
-description: "The terms for using the Fins Electric website, requesting a quote or booking online, and taking part in our customer care text message program."
+description: "The terms for using the Fins Electric website, requesting a quote or booking online, and taking part in our text message program."
 heading: "Terms of Service"
 kicker: "Last updated November 2026"
 path: "/terms"
@@ -16,9 +16,9 @@ A request through this website, or a booking through our online scheduling form,
 
 ## Text message program (SMS)
 
-**Program name:** Fins Electric customer care messages.
+**Program name:** Fins Electric text messages.
 
-**What you'll receive:** if you provide your mobile number and check the consent box on our website form, text us first, or reply YES to a text from us, you agree to receive customer care text messages from Fins Electric: callback confirmations, follow-ups on a request you made, appointment reminders, and a review request after a completed job.
+**What you'll receive:** if you provide your mobile number and check the consent box on our website form, you agree to receive text messages from Fins Electric. These include customer care messages (callback confirmations and appointment reminders) and marketing messages (follow-ups on your quote request and a review request after a completed job).
 
 - Message frequency may vary.
 - Msg & data rates may apply (standard message and data rates from your carrier).
