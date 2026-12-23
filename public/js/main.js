@@ -78,8 +78,10 @@
 
   /* ---------- count-ups (the Google rating), once, when they arrive ---------- */
   var count = function (el) {
-    var to = parseFloat(el.getAttribute("data-count")), dec = Number(el.getAttribute("data-dec") || 0), t0 = performance.now(), dur = 1100, from = Math.max(0, to - 1.5);
-    var step = function (t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = (from + (to - from) * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+    /* a live Google number (data-rv, set by /reviews-live.js) wins: count to what is on the page, and stop if it changes mid-count */
+    var live = el.hasAttribute("data-rv") ? parseFloat(el.textContent) : NaN, last = null;
+    var to = live > 0 ? live : parseFloat(el.getAttribute("data-count")), dec = Number(el.getAttribute("data-dec") || 0), t0 = performance.now(), dur = 1100, from = Math.max(0, to - 1.5);
+    var step = function (t) { if (last !== null && el.textContent !== last) return; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = last = (from + (to - from) * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
   if (IO && !SHOT) {

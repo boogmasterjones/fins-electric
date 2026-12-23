@@ -744,3 +744,19 @@ p { margin: 0 0 1em; }
 .sms-copy .sms-links{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:.45em;min-height:44px}
 .sms-copy .sms-links a{display:inline-flex;align-items:center;min-height:44px}
 .sms-copy .sms-more[open]+.sms-links{display:none}
+
+/* "See more Google reviews": a closed <details> under the review plates (no layout shift); reviews-live.js adds newer ones. */
+.rv-more { margin: 28px 0 0; }
+.rv-more > summary { list-style: none; }
+.rv-more > summary::-webkit-details-marker { display: none; }
+.rv-extra { margin-top: 24px; }
+.rv-extra .rv-name { display: inline; margin: 0; font: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+.rv-extra [data-rv-text]::before { content: '\201C'; }
+.rv-extra [data-rv-text]::after { content: '\201D'; }
+.rv-all { grid-column: 1 / -1; margin: 4px 0 0; }
+[data-rv-five][hidden] { display: none !important; }
+.rv-extra .rv-dim { opacity: .25; }
+@media (max-width: 860px) {
+  .plates.rv-extra { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; margin: 20px 0 0; padding: 0; }
+  .rv-extra .plate { flex: none; }
+}

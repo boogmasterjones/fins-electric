@@ -67,5 +67,6 @@ const business = businessSchema(locations.map((l) => `${l.data.city}, ${l.data.r
     <Footer />
     <a class="callbar" href={tel} data-callbar data-cta="call_bar"><span class="led" aria-hidden="true"></span>Call {site.business.open24h ? '24/7' : 'now'} · <span class="nowrap">{site.business.phone}</span></a>
     <script is:inline src="/js/main.js" defer></script>
+    <script is:inline src="/reviews-live.js" data-site="finselectric.com" defer></script>
   </body>
 </html>

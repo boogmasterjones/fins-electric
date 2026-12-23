@@ -18,11 +18,11 @@ const thin = (h: string) => emHtml(h).replace(/<em>/g, '<span class="thin">').re
 <section class="band alu lt reviews" id={id} aria-labelledby={`${id}-h`}>
   <div class="wrap">
     <div class="sec-head sec-head--split">
-      <div data-reveal><p class="tape">{fiveStar ? '5-Star rated on Google' : 'Google reviews'}</p><h2 id={`${id}-h`} set:html={thin(heading)} /></div>
+      <div data-reveal>{fiveStar ? <p class="tape" data-rv-five>5-Star rated on Google</p> : <p class="tape">Google reviews</p>}<h2 id={`${id}-h`} set:html={thin(heading)} /></div>
       {rating && r && (
         <a class="rating" href={site.business.googleMapsUrl} rel="noopener" target="_blank" data-reveal>
-          <span class="rating-n" data-count={r.value.toFixed(1)} data-dec="1">{r.value.toFixed(1)}</span>
-          <span><span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span><small>{r.count} Google reviews · read {asOf}</small><span class="sr-only">. See them all on Google (opens in a new tab).</span></span>
+          <span class="rating-n" data-count={r.value.toFixed(1)} data-dec="1" data-rv="rating">{r.value.toFixed(1)}</span>
+          <span><span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span><small><span data-rv="count">{r.count}</span> Google reviews · read <span data-rv="asof">{asOf}</span></small><span class="sr-only">. See them all on Google (opens in a new tab).</span></span>
         </a>
       )}
     </div>
@@ -35,6 +35,20 @@ const thin = (h: string) => emHtml(h).replace(/<em>/g, '<span class="thin">').re
         </figure>
       ))}
     </div>
+    <details class="rv-more" data-rv-more>
+      <summary class="btn btn--steel">See more Google reviews</summary>
+      <div class="plates rv-extra" data-rv-extra>
+        {reviews.more.map((rv) => (
+          <figure class="plate">
+            <span class="stars" role="img" aria-label={`${rv.stars} out of 5 stars`} data-rv-stars>{[1, 2, 3, 4, 5].map((n) => <Icon name="star" size={16} class={n > rv.stars ? 'rv-dim' : undefined} />)}</span>
+            <blockquote><p data-rv-text>{rv.text}</p></blockquote>
+            <figcaption><span class="rv-name" data-rv-name>{rv.name}</span><span>Google review</span></figcaption>
+          </figure>
+        ))}
+        <p class="rv-all"><a class="textlink" href={site.business.googleMapsUrl} rel="noopener" target="_blank">Read all <span data-rv="count">{r ? r.count : ''}</span> reviews on Google<span class="sr-only"> (opens in a new tab)</span> <Icon name="arrow" size={16} /></a></p>
+      </div>
+      <template data-rv-tpl><figure class="plate"><span class="stars" role="img" aria-label="5 out of 5 stars" data-rv-stars>{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span><blockquote><p data-rv-text></p></blockquote><figcaption><span class="rv-name" data-rv-name></span><span>Google review</span></figcaption></figure></template>
+    </details>
     <p class="rev-more"><a class="textlink" href={site.business.googleMapsUrl} rel="noopener" target="_blank">Read every review on Google<span class="sr-only"> (opens in a new tab)</span> <Icon name="arrow" size={16} /></a></p>
     {cta && <CtaRow where={`${where}_reviews`} tone="light" quote={quote} />}
   </div>
